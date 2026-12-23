@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation DSA (Règlement UE 2022/2065) – Lecture vocale intégrale & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .eurlex-link { color: var(--gold); text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed var(--gold); }
+    .eurlex-link:hover { opacity: .85; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Comprendre le Digital Services Act (DSA). Défendre vos droits.</h1>
+      <div class="small">
+        Règlement (UE) 2022/2065 • 8 séquences synchronisées sur la lecture vocale • Seuil : 4/5 •
+        <a class="eurlex-link" href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj" target="_blank" rel="noopener noreferrer">Consulter sur EUR-Lex ↗</a>
+      </div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs du DSA</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz DSA — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs du Digital Services Act",
+      points: [
+        "Règlement (UE) 2022/2065 adopté le 19 octobre 2022 (JO du 27 octobre 2022).",
+        "Application anticipée dès août 2023 pour les très grandes plateformes ; application générale depuis le 17 février 2024.",
+        "Créer un espace numérique sûr, prévisible et fiable dans l’Union européenne.",
+        "Protéger les droits fondamentaux (liberté d’expression, consommateurs, mineurs) et favoriser l’innovation."
+      ],
+      narration: "Bienvenue dans cette formation approfondie sur le Digital Services Act, ou DSA, le Règlement européen 2022 slash 2065 sur les services numériques. Adopté le 19 octobre 2022 et pleinement applicable de façon générale depuis le 17 février 2024, ce texte vise à instaurer un environnement en ligne sûr, prévisible et fiable. Il renforce la responsabilité et la transparence des intermédiaires numériques, tout en protégeant efficacement vos droits fondamentaux, la liberté d’expression, les consommateurs et les mineurs."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Acteurs concernés & Régime de responsabilité",
+      points: [
+        "Services intermédiaires : simple transport, mise en cache, hébergement, plateformes et moteurs de recherche.",
+        "Très grandes plateformes (VLOP) et très grands moteurs (VLOSE) : seuil de 45 millions d’utilisateurs mensuels dans l’UE.",
+        "Portée extraterritoriale : s’applique dès que le service est offert dans l’UE (représentant légal requis hors UE).",
+        "Pas d’obligation générale de surveillance (article 8) ; clause du bon samaritain (article 7)."
+      ],
+      narration: "Le DSA repose sur des obligations graduées et proportionnées selon le rôle et la taille des acteurs. Il couvre tous les services intermédiaires proposés dans l’Union européenne, même si le fournisseur est établi à l’étranger : fournisseurs d’accès internet, services de mise en cache, hébergeurs, plateformes en ligne comme les réseaux sociaux ou places de marché, moteurs de recherche, ainsi que les très grandes plateformes et très grands moteurs dépassant 45 millions d’utilisateurs actifs mensuels dans l’Union. Le règlement maintient l’exonération conditionnelle de responsabilité des hébergeurs passifs et interdit à l’article 8 toute obligation générale de surveillance, tout en protégeant par l’article 7 les démarches volontaires de bonne foi contre les contenus illicites."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Obligations de base & Services d’hébergement",
+      points: [
+        "Tous intermédiaires : point de contact unique, représentant légal (hors UE), CGU claires, rapports de transparence.",
+        "Hébergeurs (article 16) : mécanisme de notification et d’action facile d’accès pour signaler un contenu illicite.",
+        "Exposé des motifs obligatoire (article 17) pour toute restriction ou suppression de contenu ou de compte.",
+        "Signalement rapide des soupçons d’infractions pénales graves menaçant la vie ou la sécurité (article 18)."
+      ],
+      narration: "Tous les services intermédiaires doivent désigner un point de contact unique pour les autorités et les utilisateurs, publier des conditions générales claires incluant leurs règles de modération, et rendre compte de leur transparence. Pour les hébergeurs et les plateformes, l’article 16 impose un mécanisme de notification et d’action simple et accessible afin de signaler tout contenu illicite. Lorsqu’une plateforme décide de supprimer un contenu, de limiter sa visibilité ou de suspendre un compte, l’article 17 l’oblige à fournir à l’utilisateur un exposé des motifs clair, précis et motivé, mentionnant ses voies de recours."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Défendre vos droits sur les plateformes en ligne",
+      points: [
+        "Recours interne gratuit pendant au moins 6 mois (article 20) + règlement extrajudiciaire des litiges (article 21).",
+        "Signaleurs de confiance (trusted flaggers, article 22) : signalements traités en priorité.",
+        "Interdiction des interfaces trompeuses / dark patterns (article 25).",
+        "Protection renforcée des mineurs (article 28) : confidentialité, sûreté et sécurité élevées."
+      ],
+      narration: "Le DSA vous dote d’outils concrets pour défendre vos droits face aux décisions des plateformes en ligne. En cas de suppression de contenu ou de suspension injustifiée, vous pouvez contester gratuitement via un système interne de réclamation pendant au moins six mois selon l’article 20, puis saisir un organisme de règlement extrajudiciaire des litiges. Les signalements émanant de signaleurs de confiance agréés sont traités en priorité. Par ailleurs, l’article 25 interdit strictement les interfaces trompeuses, dites dark patterns, conçues pour manipuler ou fausser vos choix en ligne, et l’article 28 impose un niveau élevé de confidentialité et de sécurité pour les mineurs."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "Publicité, Recommandations & Places de marché",
+      points: [
+        "Transparence publicitaire (article 26) : identifier la pub, l’annonceur et les critères de ciblage.",
+        "Interdiction de la publicité ciblée basée sur des données sensibles ou le profilage des mineurs (article 28 §2).",
+        "Transparence des systèmes de recommandation (article 27) : expliquer les paramètres et permettre de les modifier.",
+        "Places de marché (articles 30–32) : traçabilité des vendeurs professionnels (KYBC) et alerte en cas de produit illicite."
+      ],
+      narration: "Sur les plateformes en ligne, le DSA encadre strictement la publicité, les algorithmes et le commerce. Chaque publicité doit indiquer clairement qu’il s’agit d’une annonce, préciser pour le compte de qui elle est diffusée et expliquer les principaux paramètres de ciblage. Il est désormais interdit d’afficher de la publicité ciblée fondée sur des données sensibles au sens du RGPD, ainsi que toute publicité ciblée reposant sur le profilage des mineurs. Les systèmes de recommandation doivent expliquer leurs paramètres de classement. Enfin, sur les places de marché, la traçabilité des vendeurs professionnels est obligatoire avant toute vente, et les consommateurs ayant acheté un produit illicite doivent être informés."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Très grandes plateformes (VLOP) & moteurs (VLOSE)",
+      points: [
+        "Seuil : 45 millions d’utilisateurs actifs mensuels dans l’UE.",
+        "Évaluation annuelle et atténuation des risques systémiques (articles 34–35) + réaction aux crises (article 36).",
+        "Audit indépendant annuel (article 37) et fonction dédiée de conformité (article 41).",
+        "Option de recommandation sans profilage (article 38), registre des pubs (article 39) et accès chercheurs (article 40)."
+      ],
+      narration: "Les très grandes plateformes et très grands moteurs de recherche atteignant au moins 45 millions d’utilisateurs mensuels dans l’Union supportent des obligations renforcées. Ils doivent évaluer chaque année et atténuer les risques systémiques liés notamment aux contenus illicites, aux atteintes aux droits fondamentaux, aux processus électoraux, à la santé publique et à la protection des mineurs. Ils sont soumis à un audit indépendant annuel, doivent publier un registre des publicités diffusées, donner accès aux données aux chercheurs agréés, et surtout proposer aux utilisateurs au moins une option de fil ou de recommandation non fondée sur le profilage."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Gouvernance, Voies de recours & Sanctions",
+      points: [
+        "Coordinateurs nationaux pour les services numériques (en France : l’ARCOM) et Comité européen des services numériques.",
+        "Commission européenne compétente pour la supervision directe des VLOP et VLOSE.",
+        "Droit de déposer plainte auprès du Coordinateur (article 53) et droit à indemnisation (article 54).",
+        "Amendes max : jusqu’à 6 % du CA mondial (obligations), 1 % (infos trompeuses), astreintes jusqu’à 5 % par jour."
+      ],
+      narration: "La gouvernance du DSA s’articule autour d’un Coordinateur national pour les services numériques dans chaque État membre, comme l’ARCOM en France, réunis au sein du Comité européen des services numériques, tandis que la Commission européenne supervise directement les très grandes plateformes et moteurs de recherche. Tout utilisateur ou organisation représentative peut déposer plainte auprès de son coordinateur national selon l’article 53 et demander réparation en justice en cas de préjudice selon l’article 54. Les manquements exposent les fournisseurs à des amendes pouvant atteindre 6 pour cent du chiffre d’affaires annuel mondial, 1 pour cent en cas d’informations inexactes ou trompeuses, et des astreintes journalières jusqu’à 5 pour cent."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Plan d’action & Articulation DSA / RGPD / AI Act",
+      points: [
+        "Identifier son statut et vérifier le seuil d’utilisateurs dans l’UE.",
+        "Mettre en place : notification et action, exposé des motifs, recours interne, transparence pub/algo et traçabilité KYBC.",
+        "Supprimer les dark patterns et respecter l’interdiction du profilage publicitaire des mineurs.",
+        "Articulation : DSA (intermédiaires & modération) + RGPD (données perso) + AI Act (systèmes d’IA)."
+      ],
+      narration: "Pour se mettre en conformité et défendre les droits des utilisateurs, chaque acteur doit identifier précisément son statut sous le DSA, mettre à niveau ses conditions générales, déployer des parcours de signalement conformes, motiver ses décisions de modération, supprimer toute interface trompeuse et sécuriser la traçabilité des vendeurs sur les places de marché. N’oubliez pas que le DSA complète directement le RGPD sur les données personnelles et l’AI Act sur l’intelligence artificielle, notamment pour les algorithmes de recommandation et la transparence en ligne. Place maintenant au quiz de validation !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "Depuis quelle date le Digital Services Act (Règlement UE 2022/2065) s’applique-t-il de manière générale à tous les services intermédiaires ?",
+        options: [
+          "Le 25 mai 2018",
+          "Le 17 février 2024",
+          "Le 2 août 2026",
+          "Le 1er janvier 2027"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel seuil d’utilisateurs actifs mensuels dans l’UE définit une Très Grande Plateforme (VLOP) ou un Très Grand Moteur de Recherche (VLOSE) ?",
+        options: [
+          "5 millions d’utilisateurs actifs mensuels",
+          "15 millions d’utilisateurs actifs mensuels",
+          "45 millions d’utilisateurs actifs mensuels",
+          "100 millions d’utilisateurs actifs mensuels"
+        ],
+        answer: 2
+      },
+      {
+        q: "Le DSA impose-t-il aux hébergeurs et plateformes une obligation générale de surveiller tous les contenus publiés par les utilisateurs ?",
+        options: [
+          "Oui, sur tous les réseaux sociaux",
+          "Non, l’article 8 interdit d’imposer une obligation générale de surveillance",
+          "Oui, uniquement pour les entreprises de moins de 50 salariés",
+          "Oui, dès le 1er utilisateur"
+        ],
+        answer: 1
+      },
+      {
+        q: "Qu’interdit l’article 25 du DSA en matière de conception des services en ligne ?",
+        options: [
+          "L’affichage de mentions légales",
+          "Les interfaces trompeuses (« dark patterns ») visant à manipuler ou fausser les choix des utilisateurs",
+          "Les boutons de signalement de contenus illicites",
+          "Les systèmes de messagerie chiffrée"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le plafond maximal d’amende prévu par le DSA en cas de manquement aux obligations du règlement ?",
+        options: [
+          "1 % du chiffre d’affaires annuel mondial",
+          "2 % du chiffre d’affaires annuel mondial",
+          "4 % du chiffre d’affaires annuel mondial",
+          "6 % du chiffre d’affaires annuel mondial"
+        ],
+        answer: 3
+      }
+    ],
+    [
+      {
+        q: "Une plateforme établie hors de l’Union européenne mais proposant ses services à des utilisateurs dans l’UE est-elle soumise au DSA ?",
+        options: [
+          "Non, seules les sociétés ayant leur siège en Europe sont concernées",
+          "Oui, elle doit respecter le DSA et désigner un représentant légal dans l’UE",
+          "Uniquement si elle est cotée en bourse à Paris",
+          "Uniquement pour les services payants"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que doit fournir un hébergeur ou une plateforme lorsqu’il restreint ou supprime un contenu ou un compte utilisateur (article 17) ?",
+        options: [
+          "Un simple code d’erreur sans explication",
+          "Un exposé des motifs clair et précis indiquant les raisons de la décision et les voies de recours",
+          "Une facture de frais de dossier",
+          "Uniquement une notification aux autorités fiscales"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle règle le DSA impose-t-il concernant la publicité ciblée basée sur le profilage des mineurs (article 28 §2) ?",
+        options: [
+          "Elle est autorisée avec une bannière d’information",
+          "Elle est strictement interdite (tout comme la publicité ciblée fondée sur des données sensibles)",
+          "Elle est autorisée uniquement le week-end",
+          "Elle est réservée aux très grandes plateformes"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle obligation s’applique aux places de marché en ligne (marketplaces) vis-à-vis des vendeurs professionnels (article 30) ?",
+        options: [
+          "Vérifier et tracer l’identité du professionnel avant toute vente (traçabilité / KYBC)",
+          "Garantir la gratuité des frais de livraison",
+          "Masquer l’identité du vendeur aux consommateurs",
+          "Interdire la vente de produits européens"
+        ],
+        answer: 0
+      },
+      {
+        q: "Qui assure la supervision directe des Très Grandes Plateformes (VLOP) et Très Grands Moteurs de Recherche (VLOSE) ?",
+        options: [
+          "Uniquement les tribunaux de proximité",
+          "La Commission européenne (en coordination avec les Coordinateurs nationaux)",
+          "Uniquement les fournisseurs d’accès internet",
+          "Les régies publicitaires"
+        ],
+        answer: 1
+      }
+    ],
+    [
+      {
+        q: "Quel dispositif tout service d’hébergement doit-il proposer pour permettre le signalement de contenus illicites (article 16) ?",
+        options: [
+          "Un mécanisme de notification et d’action facile d’accès et d’utilisation",
+          "Un envoi obligatoire par courrier recommandé papier uniquement",
+          "Un formulaire payant",
+          "Aucun dispositif si le site est en français"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel est l’effet du statut de « signaleur de confiance » (trusted flagger, article 22) ?",
+        options: [
+          "Leurs signalements doivent être traités en priorité et sans retard injustifié par les plateformes",
+          "Ils peuvent supprimer directement les sites concurrents sans motif",
+          "Ils sont exonérés du respect du RGPD",
+          "Ils fixent le montant des amendes européennes"
+        ],
+        answer: 0
+      },
+      {
+        q: "Que doivent proposer les VLOP et VLOSE concernant leurs systèmes de recommandation (article 38) ?",
+        options: [
+          "Uniquement des fils chronologiques payants",
+          "Au moins une option de système de recommandation non fondée sur le profilage",
+          "La suppression totale de tout moteur de recherche interne",
+          "Le partage des données de profilage avec tous les annonceurs"
+        ],
+        answer: 1
+      },
+      {
+        q: "Comment un utilisateur peut-il contester une décision de modération d’une plateforme en ligne (article 20) ?",
+        options: [
+          "Via un système interne de traitement des réclamations gratuit accessible pendant au moins 6 mois",
+          "En attendant obligatoirement 3 ans avant tout recours",
+          "En payant une caution de 500 €",
+          "Uniquement auprès du vendeur du produit"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel plafond maximal d’amende s’applique lorsqu’un fournisseur transmet des informations inexactes, incomplètes ou trompeuses ?",
+        options: [
+          "0,1 % du chiffre d’affaires",
+          "1 % du revenu annuel ou du chiffre d’affaires annuel mondial",
+          "10 % du chiffre d’affaires mondial",
+          "Aucune sanction financière n’est prévue"
+        ],
+        answer: 1
+      }
+    ]
+  ];
+
+  // === 3. MOTEUR VOCAL SÉQUENTIEL ===
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null;
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences DSA ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz DSA — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation sur le Digital Services Act (Règlement UE 2022/2065) et savez comment défendre vos droits.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>

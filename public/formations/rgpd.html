@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation RGPD (Règlement UE 2016/679) – Lecture vocale intégrale & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .eurlex-link { color: var(--gold); text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed var(--gold); }
+    .eurlex-link:hover { opacity: .85; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Comprendre le RGPD. Défendre vos droits.</h1>
+      <div class="small">
+        Règlement (UE) 2016/679 • 8 séquences synchronisées sur la lecture vocale • Seuil : 4/5 •
+        <a class="eurlex-link" href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Consulter sur EUR-Lex ↗</a>
+      </div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs du RGPD</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz RGPD — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES (SANS POINTS DANS LES ABRÉVIATIONS POUR UN DÉCOUPAGE VOCAL PROPRE) ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs du RGPD",
+      points: [
+        "Règlement (UE) 2016/679 : adopté le 27 avril 2016, publié le 4 mai 2016, applicable depuis le 25 mai 2018.",
+        "Objet : protection des personnes physiques à l’égard du traitement des données à caractère personnel.",
+        "Double objectif : protéger les droits et libertés fondamentaux et permettre la libre circulation des données dans l’UE.",
+        "Directement applicable dans tous les États membres."
+      ],
+      narration: "Bienvenue dans cette formation approfondie dédiée au Règlement général sur la protection des données, le RGPD, Règlement européen 2016 slash 679. Adopté le 27 avril 2016 et entré en application le 25 mai 2018, ce texte directement applicable dans toute l’Union européenne protège les personnes physiques à l’égard du traitement de leurs données personnelles. Son double objectif est clair : garantir la protection de vos droits et libertés fondamentaux, tout en assurant la libre circulation des données au sein du marché européen."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Données, Acteurs & Champ territorial",
+      points: [
+        "Donnée personnelle (article 4) : toute information relative à une personne identifiée ou identifiable.",
+        "Traitement : collecte, enregistrement, conservation, consultation, diffusion, effacement.",
+        "Responsable du traitement (finalités et moyens) vs Sous-traitant (pour son compte).",
+        "Portée extraterritoriale (article 3) : organismes hors UE ciblant des personnes dans l’Union."
+      ],
+      narration: "Commençons par les définitions clés de l’article 4. Une donnée personnelle est toute information se rapportant à une personne physique identifiée ou identifiable, directement ou indirectement, comme un nom, un identifiant, une localisation ou une donnée en ligne. Le traitement couvre toute opération effectuée sur ces données, de la collecte jusqu’à l’effacement. Le responsable du traitement détermine les finalités et les moyens, tandis que le sous-traitant agit pour son compte. Selon l’article 3, même un acteur établi hors de l’Union européenne est soumis au RGPD dès lors qu’il propose des biens ou services à des personnes dans l’Union ou suit leur comportement."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Les 6 principes fondamentaux & l’Accountability (Article 5)",
+      points: [
+        "1. Licéité, loyauté et transparence • 2. Limitation des finalités.",
+        "3. Minimisation des données • 4. Exactitude.",
+        "5. Limitation de la conservation • 6. Intégrité et confidentialité (sécurité).",
+        "Accountability (article 5 §2) : capacité à démontrer la conformité à tout moment."
+      ],
+      narration: "L’article 5 pose six principes incontournables pour tout traitement. Premièrement, les données doivent être traitées de manière licite, loyale et transparente. Deuxièmement, elles doivent être collectées pour des finalités déterminées, explicites et légitimes. Troisièmement, le principe de minimisation impose de ne collecter que les données strictement nécessaires. Quatrièmement, les données doivent être exactes et tenues à jour. Cinquièmement, leur conservation doit être limitée dans le temps. Sixièmement, leur intégrité et leur confidentialité doivent être garanties. Enfin, le principe de responsabilité, ou accountability, oblige l’organisme à pouvoir démontrer sa conformité."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Bases légales (Article 6) & Données sensibles (Article 9)",
+      points: [
+        "6 bases légales : consentement, contrat, obligation légale, intérêts vitaux, mission d’intérêt public, intérêt légitime.",
+        "Consentement : libre, spécifique, éclairé, univoque (et révocable à tout moment).",
+        "Données sensibles (article 9) : santé, opinions, convictions, génétique, biométrie d’identification, vie sexuelle.",
+        "Interdiction de principe des données sensibles, sauf exceptions strictes."
+      ],
+      narration: "Pour être licite selon l’article 6, tout traitement doit reposer sur l’une des six bases légales : le consentement, l’exécution d’un contrat, une obligation légale, la sauvegarde des intérêts vitaux, une mission d’intérêt public ou l’intérêt légitime. Lorsqu’il repose sur le consentement, celui-ci doit être libre, spécifique, éclairé, univoque et facile à retirer. Attention aux catégories particulières de données visées à l’article 9, dites données sensibles : santé, origine, opinions politiques, convictions religieuses, données génétiques ou biométriques d’identification. Leur traitement est interdit par principe, sauf exceptions strictes prévues par le texte."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "Défendre vos droits (Articles 12 à 22)",
+      points: [
+        "Information transparente (articles 12–14) • Droit d’accès et copie (article 15).",
+        "Rectification (article 16) • Effacement / oubli (article 17) • Limitation (article 18) • Portabilité (article 20).",
+        "Opposition (article 21), notamment absolue en prospection commerciale.",
+        "Décision individuelle automatisée et profilage (article 22) • Réponse sous 1 mois."
+      ],
+      narration: "Le RGPD vous donne des leviers concrets pour défendre vos droits. Vous disposez d’un droit à une information claire, d’un droit d’accès pour obtenir confirmation et copie de vos données, d’un droit de rectification, d’un droit à l’effacement dans les cas prévus, d’un droit à la limitation et d’un droit à la portabilité. Vous pouvez aussi vous opposer à un traitement, notamment à tout moment pour la prospection commerciale. De plus, l’article 22 protège votre droit de ne pas faire l’objet d’une décision fondée exclusivement sur un traitement automatisé ou un profilage produisant des effets juridiques ou significatifs. L’organisme doit vous répondre dans un délai d’un mois."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Obligations opérationnelles des organisations",
+      points: [
+        "Privacy by Design et Privacy by Default (article 25) • Registre des traitements (article 30).",
+        "Sécurité adaptée (article 32) • Notification des violations sous 72 heures (articles 33–34).",
+        "Analyse d’impact AIPD / DPIA (article 35) en cas de risque élevé.",
+        "Délégué à la protection des données DPO (article 37) et encadrement des transferts hors UE."
+      ],
+      narration: "Du côté des organisations, la conformité repose sur des obligations opérationnelles précises. Dès la conception d’un projet et par défaut, la protection des données doit être intégrée selon l’article 25. Les organismes doivent tenir un registre des activités de traitement, assurer la sécurité des données et notifier toute violation à l’autorité de contrôle sous 72 heures lorsqu’elle présente un risque, voire informer les personnes en cas de risque élevé. Pour les traitements à risque élevé, une analyse d’impact est obligatoire. Dans les cas prévus, un délégué à la protection des données, le DPO, doit être désigné, et tout transfert hors Union européenne doit être encadré."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Contrôle, Recours & Sanctions (Articles 77 à 84)",
+      points: [
+        "Autorités de contrôle indépendantes (en France : la CNIL) et Comité européen CEPD.",
+        "Droit de réclamation (article 77), recours juridictionnel et réparation du préjudice (article 82).",
+        "Amendes palier 1 (article 83 §4) : jusqu’à 10 millions € ou 2 % du CA mondial.",
+        "Amendes palier 2 (article 83 §5) : jusqu’à 20 millions € ou 4 % du CA mondial."
+      ],
+      narration: "Pour faire respecter ces règles, chaque État membre dispose d’une autorité de contrôle indépendante, comme la CNIL en France, coordonnée au niveau européen par le Comité européen de la protection des données. Tout citoyen peut déposer une réclamation auprès de cette autorité, exercer un recours en justice et demander réparation en cas de préjudice matériel ou moral. L’article 83 prévoit deux paliers d’amendes administratives : jusqu’à 10 millions d’euros ou 2 pour cent du chiffre d’affaires mondial pour certains manquements organisationnels, et jusqu’à 20 millions d’euros ou 4 pour cent pour la violation des principes de base, des droits des personnes ou des règles de transfert."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Plan d’action & Articulation RGPD / AI Act",
+      points: [
+        "Démarche : cartographier les traitements, vérifier bases légales et durées, informer et sécuriser.",
+        "Préparer les processus de réponse aux droits (1 mois) et de gestion des incidents (72 heures).",
+        "Complémentarité : RGPD (données personnelles) + AI Act (risques et gouvernance IA) + ISO/IEC 42001.",
+        "Point clé : l’utilisation d’une IA traitant des données personnelles reste pleinement soumise au RGPD."
+      ],
+      narration: "Pour agir concrètement, toute organisation doit cartographier ses traitements, vérifier ses bases légales et durées de conservation, informer clairement les personnes, sécuriser ses systèmes et documenter ses contrôles, tout en sachant répondre aux demandes de droits en un mois et aux incidents en 72 heures. Enfin, rappelez-vous que le RGPD et l’AI Act sont pleinement complémentaires : dès qu’un système d’intelligence artificielle entraîne ou traite des données personnelles, le RGPD s’applique intégralement. Place maintenant au quiz pour tester vos connaissances !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "À partir de quelle date le Règlement (UE) 2016/679 (RGPD) est-il entré en application ?",
+        options: [
+          "Le 27 avril 2016",
+          "Le 25 mai 2018",
+          "Le 2 février 2025",
+          "Le 1er janvier 2020"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que signifie le principe de « minimisation des données » à l’article 5 du RGPD ?",
+        options: [
+          "Supprimer toutes les données au bout de 24 heures",
+          "Ne collecter que les données adéquates, pertinentes et limitées à ce qui est nécessaire",
+          "Chiffrer uniquement les adresses e-mail",
+          "Interdire toute collecte de données en entreprise"
+        ],
+        answer: 1
+      },
+      {
+        q: "Qui est « responsable du traitement » selon le RGPD ?",
+        options: [
+          "Uniquement le prestataire d’hébergement cloud",
+          "La personne ou l’organisme qui détermine les finalités et les moyens du traitement",
+          "Uniquement la CNIL",
+          "Le salarié qui saisit les données"
+        ],
+        answer: 1
+      },
+      {
+        q: "Dans quel délai maximal une violation de données présentant un risque doit-elle être notifiée à l’autorité de contrôle ?",
+        options: [
+          "Sous 72 heures",
+          "Sous 30 jours",
+          "Sous 6 mois",
+          "Uniquement lors de l’audit annuel"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel est le plafond maximal d’amende prévu à l’article 83 pour la violation des principes de base ou des droits des personnes ?",
+        options: [
+          "1 million d’euros ou 0,5 % du chiffre d’affaires",
+          "10 millions d’euros ou 2 % du chiffre d’affaires mondial",
+          "20 millions d’euros ou 4 % du chiffre d’affaires annuel mondial",
+          "35 millions d’euros ou 7 % du chiffre d’affaires mondial"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "Un organisme établi hors de l’Union européenne peut-il être soumis au RGPD (article 3) ?",
+        options: [
+          "Non, jamais",
+          "Oui, lorsqu’il offre des biens ou services à des personnes dans l’UE ou suit leur comportement dans l’UE",
+          "Uniquement s’il emploie plus de 250 salariés",
+          "Uniquement s’il dispose de serveurs à Paris"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelles caractéristiques doit réunir un consentement valable au sens du RGPD ?",
+        options: [
+          "Tacite, implicite et définitif",
+          "Libre, spécifique, éclairé et univoque",
+          "Payant et notarié",
+          "Pré-coché par défaut dans un formulaire"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le régime applicable aux données dites « sensibles » (santé, opinions, biométrie d’identification, etc. — article 9) ?",
+        options: [
+          "Elles sont libres d’utilisation sans condition",
+          "Leur traitement est interdit par principe, sauf exceptions strictes prévues par le RGPD",
+          "Elles nécessitent uniquement une clause dans les CGV",
+          "Elles ne sont protégées que pour les mineurs"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le délai de principe dont dispose un organisme pour répondre à une demande d’exercice de droits (accès, rectification, effacement…) ?",
+        options: [
+          "48 heures",
+          "1 mois (prolongeable de 2 mois en cas de demande complexe)",
+          "6 mois",
+          "1 an"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que recouvre le principe de responsabilité (« accountability », article 5 §2) ?",
+        options: [
+          "L’obligation de publier ses comptes annuels",
+          "La capacité de l’organisme à démontrer sa conformité au RGPD à tout moment",
+          "Le transfert automatique de responsabilité au sous-traitant",
+          "L’exonération d’amende pour les PME"
+        ],
+        answer: 1
+      }
+    ],
+    [
+      {
+        q: "Que garantit l’article 22 du RGPD, particulièrement important à l’ère de l’IA ?",
+        options: [
+          "Le droit de ne pas faire l’objet d’une décision fondée exclusivement sur un traitement automatisé (y compris profilage) produisant des effets juridiques ou significatifs",
+          "L’interdiction de tout algorithme en Europe",
+          "La gratuité des logiciels d’intelligence artificielle",
+          "L’obligation d’accepter les décisions automatisées bancaires"
+        ],
+        answer: 0
+      },
+      {
+        q: "Que doit réaliser un organisme lorsqu’un traitement est susceptible d’engendrer un risque élevé pour les droits et libertés (article 35) ?",
+        options: [
+          "Une simple déclaration orale",
+          "Une analyse d’impact relative à la protection des données (AIPD / DPIA)",
+          "Une demande de brevet européen",
+          "Un changement de siège social"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que signifient les principes de « Privacy by Design » et « Privacy by Default » (article 25) ?",
+        options: [
+          "Intégrer la protection dès la conception du projet et garantir par défaut le niveau de protection le plus élevé",
+          "Ajouter une bannière cookies uniquement après le lancement commercial",
+          "Partager par défaut toutes les données avec les partenaires",
+          "Sous-traiter l’intégralité de la sécurité sans contrat"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel est le rôle du Délégué à la protection des données (DPO) ?",
+        options: [
+          "Vendre les bases de données clients de l’entreprise",
+          "Informer, conseiller et contrôler le respect du RGPD, et coopérer avec l’autorité de contrôle",
+          "Remplacer la CNIL lors des sanctions",
+          "Rédiger les factures des sous-traitants"
+        ],
+        answer: 1
+      },
+      {
+        q: "Une entreprise conforme à l’AI Act utilisant une IA qui traite des données personnelles est-elle dispensée du RGPD ?",
+        options: [
+          "Oui, l’AI Act abroge le RGPD",
+          "Oui, pour les modèles génératifs uniquement",
+          "Non, le RGPD et l’AI Act sont complémentaires et s’appliquent cumulativement",
+          "Oui, si les données sont conservées moins de 5 ans"
+        ],
+        answer: 2
+      }
+    ]
+  ];
+
+  // === 3. MOTEUR VOCAL SÉQUENTIEL ===
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null;
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences RGPD ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz RGPD — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation RGPD (Règlement UE 2016/679) et savez comment défendre vos droits.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>

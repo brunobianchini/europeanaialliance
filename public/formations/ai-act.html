@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation AI Act – Lecture vocale intégrale (8 séquences) & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Formation approfondie : Comprendre l’AI Act. Défendre vos droits.</h1>
+      <div class="small">8 séquences synchronisées sur la lecture vocale intégrale • Règlement (UE) 2024/1689 • Seuil : 4/5</div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs de l’AI Act</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz approfondi — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs de l’AI Act",
+      points: [
+        "Règlement (UE) 2024/1689 : adopté le 13 juin 2024, publié au JO le 12 juillet 2024.",
+        "Protéger la santé, la sécurité et les droits fondamentaux.",
+        "Garantir une IA fiable, transparente et centrée sur l’humain.",
+        "Prévenir discriminations et manipulations tout en favorisant l’innovation."
+      ],
+      narration: "Bienvenue dans cette formation approfondie dédiée au règlement européen sur l’intelligence artificielle, l’AI Act, adopté le 13 juin 2024 et publié au Journal officiel le 12 juillet 2024. Son ambition est double : protéger votre santé, votre sécurité et vos droits fondamentaux contre les discriminations et les manipulations, tout en garantissant une IA fiable, transparente, centrée sur l’humain et favorable à l’innovation sur le marché européen."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Qui est concerné dans la chaîne de valeur ?",
+      points: [
+        "Fournisseurs, déployeurs (entreprises/organisations utilisatrices), importateurs, distributeurs.",
+        "Fabricants intégrant de l’IA dans leurs produits.",
+        "Acteurs établis hors UE dont les résultats sont utilisés dans l’Union.",
+        "Cas concret : entreprise française utilisant ChatGPT, un modèle local ou des agents IA."
+      ],
+      narration: "Qui est concerné ? Toute la chaîne de valeur : les fournisseurs qui conçoivent les systèmes, les déployeurs — c’est-à-dire les entreprises et organisations qui les utilisent —, les importateurs, les distributeurs et les fabricants intégrant de l’IA dans leurs produits. Même les acteurs établis hors de l’Union européenne sont concernés dès lors que les résultats de leurs systèmes sont utilisés dans l’Union. Concrètement, une entreprise française utilisant ChatGPT, un modèle local ou des agents IA doit examiner ses obligations selon ses usages et son rôle."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Les 4 niveaux de risque et vos droits",
+      points: [
+        "1. Risque inacceptable (interdit) : manipulation, vulnérabilités, notation sociale, certaines biométries.",
+        "2. Risque élevé : emploi, éducation, infrastructures critiques, services essentiels, justice, biométrie.",
+        "3. Risque limité : obligation de transparence (chatbots, contenus générés).",
+        "4. Risque minimal : usages ordinaires sans obligation spécifique supplémentaire."
+      ],
+      narration: "Le cœur du texte repose sur une approche par les risques en quatre niveaux, qui fonde directement vos droits. Premier niveau : le risque inacceptable, strictement interdit. Sont prohibées la manipulation préjudiciable, l’exploitation des vulnérabilités, la notation sociale et certaines catégorisations biométriques. Deuxième niveau : le risque élevé, soumis à des obligations strictes dans des domaines sensibles comme l’emploi, l’éducation, les infrastructures critiques, les services essentiels, la justice et la biométrie. Troisième niveau : le risque limité, qui protège votre droit à l’information face à un chatbot ou à un contenu généré. Quatrième niveau : le risque minimal, couvrant la majorité des usages ordinaires."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Obligations strictes des systèmes à haut risque",
+      points: [
+        "Gestion des risques, gouvernance et qualité des données, documentation technique.",
+        "Traçabilité et conservation des journaux, transparence et info utilisateurs.",
+        "Supervision humaine, robustesse, cybersécurité, précision, conformité et marquage CE.",
+        "Déployeurs : respect des instructions, supervision humaine et suivi de l’utilisation."
+      ],
+      narration: "Pour les systèmes à haut risque, les exigences sont rigoureuses : gestion et réduction des risques, gouvernance et qualité des données, documentation technique complète, traçabilité et conservation des journaux, transparence envers les utilisateurs, et surtout supervision humaine. S’y ajoutent des exigences de robustesse, de cybersécurité, de précision, ainsi qu’une évaluation de conformité pouvant conduire au marquage CE. Et si vous êtes une entreprise déployeuse, vous devez aussi respecter strictement les instructions d’utilisation, assurer la supervision humaine effective et suivre le fonctionnement du système dans le temps."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "IA générative et modèles à usage général (GPAI)",
+      points: [
+        "Documentation technique et informations destinées aux intégrateurs en aval.",
+        "Politique de respect du droit d’auteur de l’UE + résumé des contenus d’entraînement.",
+        "Exigences supplémentaires pour les modèles présentant un risque systémique.",
+        "Vigilance : un modèle génératif n’est pas automatiquement à haut risque (dépend du contexte)."
+      ],
+      narration: "Qu’en est-il de l’IA générative et des modèles d’IA à usage général, dits GPAI ? Leurs fournisseurs doivent établir une documentation technique, informer les intégrateurs en aval, appliquer une politique de respect du droit d’auteur de l’Union européenne et publier un résumé suffisamment détaillé des contenus utilisés pour l’entraînement. Des exigences renforcées visent les modèles présentant un risque systémique. Point crucial à retenir : utiliser un modèle génératif ne classe pas automatiquement votre usage en haut risque. Tout dépend de la finalité et du contexte d’utilisation."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Formation et maîtrise de l’IA (Article 4)",
+      points: [
+        "Obligation des fournisseurs et déployeurs de garantir la maîtrise de l’IA (AI Literacy).",
+        "Comprendre capacités/limites, identifier risques/biais, interpréter les résultats.",
+        "Connaître les règles de supervision et de responsabilité.",
+        "Formation adaptée au contexte et aux profils — aucun diplôme unique imposé."
+      ],
+      narration: "L’article 4 du règlement crée une obligation majeure de formation et de maîtrise de l’IA. Fournisseurs et déployeurs doivent garantir que leur personnel, et toute personne utilisant les systèmes pour leur compte, disposent d’un niveau suffisant de maîtrise. Cela signifie comprendre les capacités et les limites des outils, savoir identifier les risques et les biais, savoir interpréter les résultats et connaître les règles de supervision et de responsabilité. La formation doit être adaptée au contexte et aux responsabilités de chacun : aucun diplôme ou certification unique n’est imposé."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Gouvernance, Sanctions et Calendrier (2025–2027)",
+      points: [
+        "Bureau européen de l’IA, Comité européen de l’IA, autorités nationales.",
+        "Amendes max : 35 M€ / 7 % CA (interdit) ; 15 M€ / 3 % (violations) ; 7,5 M€ / 1 % (infos trompeuses). Plafonds PME.",
+        "2 fév 2025 (interdictions, art. 4) • 2 août 2025 (GPAI, gouvernance, sanctions).",
+        "2 août 2026 (haut risque général) • 2 août 2027 (produits réglementés art. 6 §1 & anciens GPAI)."
+      ],
+      narration: "Côté gouvernance, le contrôle s’appuie sur le Bureau européen de l’IA, le Comité européen de l’IA et les autorités nationales chargées de la surveillance du marché. Les sanctions peuvent atteindre 35 millions d’euros ou 7 pour cent du chiffre d’affaires mondial pour certaines pratiques interdites, 15 millions ou 3 pour cent pour d’autres violations, et 7,5 millions ou 1 pour cent pour des informations incomplètes ou trompeuses, avec des plafonds proportionnés pour les PME et jeunes pousses. Le calendrier s’échelonne ainsi : pratiques interdites et article 4 dès le 2 février 2025 ; règles GPAI et gouvernance au 2 août 2025 ; application générale du haut risque au 2 août 2026 ; et échéance différée au 2 août 2027 pour certains produits réglementés et anciens modèles GPAI."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Démarche en 6 étapes & Trois textes complémentaires",
+      points: [
+        "1. Inventorier • 2. Identifier les rôles • 3. Classifier les risques.",
+        "4. Politiques internes • 5. Former les collaborateurs • 6. Documenter et conserver les preuves.",
+        "Complémentarité : AI Act (risques/gouvernance IA) + RGPD (données perso) + ISO/IEC 42001 (management IA).",
+        "Les 3 priorités : Former • Encadrer • Démontrer."
+      ],
+      narration: "Concrètement, toute organisation doit suivre six étapes : inventorier ses systèmes d’IA, identifier ses rôles, classifier les risques, instaurer des politiques internes de sécurité et de confidentialité, former les équipes et documenter toutes les preuves de conformité. Attention à ne pas confondre trois textes distincts mais complémentaires : l’AI Act encadre sécurité, risques et gouvernance de l’IA ; le RGPD protège les données personnelles ; et la norme ISO 42001 structure le management de l’IA. L’un ne dispense jamais des autres. Retenez les trois priorités : Former, Encadrer, Démontrer. Place maintenant au quiz de validation !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ APPROFONDIS (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "Quel est le rôle d’une « évaluation de conformité et marquage CE » dans l’AI Act ?",
+        options: [
+          "Elle s’applique aux systèmes à haut risque selon les cas prévus par le règlement",
+          "Elle est obligatoire pour tout chatbot à risque minimal",
+          "Elle remplace la formation des collaborateurs prévue à l’article 4",
+          "Elle concerne uniquement les réseaux sociaux hors Europe"
+        ],
+        answer: 0
+      },
+      {
+        q: "Parmi ces éléments, lequel fait partie des obligations des fournisseurs de modèles GPAI ?",
+        options: [
+          "La suppression des journaux techniques après 24 heures",
+          "La publication d’un résumé suffisamment détaillé des contenus utilisés pour l’entraînement",
+          "L’interdiction d’intégrer le modèle dans une entreprise française",
+          "L’obtention d’un diplôme universitaire européen pour chaque utilisateur"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel plafond maximal d’amende s’applique en cas de fourniture d’informations incorrectes, incomplètes ou trompeuses ?",
+        options: [
+          "35 millions d’euros ou 7 % du chiffre d’affaires mondial",
+          "15 millions d’euros ou 3 % du chiffre d’affaires mondial",
+          "7,5 millions d’euros ou 1 % du chiffre d’affaires mondial",
+          "Aucune amende n’est prévue pour ce type de manquement"
+        ],
+        answer: 2
+      },
+      {
+        q: "Que doit faire spécifiquement un « déployeur » utilisant un système à haut risque ?",
+        options: [
+          "Réécrire le code source du modèle",
+          "Respecter les instructions d’utilisation, assurer la supervision humaine et suivre l’utilisation",
+          "Supprimer toute documentation pour protéger le secret des affaires",
+          "Transférer ses obligations au RGPD"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle est l’échéance prévue au 2 août 2027 selon l’article 113 et les dispositions transitoires ?",
+        options: [
+          "L’interdiction de la notation sociale",
+          "L’entrée en vigueur de l’article 4 sur la maîtrise de l’IA",
+          "L’application différée pour certains systèmes à haut risque intégrés dans des produits réglementés (art. 6 §1) et anciens GPAI",
+          "La création du Bureau européen de l’IA"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "Selon l’article 4, comment la formation à la maîtrise de l’IA (AI Literacy) doit-elle être conçue ?",
+        options: [
+          "Via un examen unique identique pour tous les citoyens européens",
+          "Adaptée au contexte, aux connaissances et aux responsabilités des personnes concernées",
+          "Uniquement sous forme d’une certification ISO/IEC 42001",
+          "Uniquement pour les dirigeants de grandes entreprises"
+        ],
+        answer: 1
+      },
+      {
+        q: "Utiliser un modèle d’IA générative dans une entreprise classe-t-il automatiquement cet usage en « haut risque » ?",
+        options: [
+          "Oui, dès que le modèle génère du texte ou des images",
+          "Non, la classification dépend notamment de sa finalité et de son contexte d’utilisation",
+          "Oui, sauf si le modèle est gratuit",
+          "Non, l’IA générative relève toujours du risque inacceptable"
+        ],
+        answer: 1
+      },
+      {
+        q: "Pour les PME et jeunes pousses, comment le règlement encadre-t-il les sanctions financières ?",
+        options: [
+          "Elles sont totalement exonérées de toute sanction",
+          "Elles paient le double des grandes entreprises",
+          "Des plafonds proportionnés sont prévus selon les cas",
+          "Seules les amendes de 35 millions d’euros s’appliquent"
+        ],
+        answer: 2
+      },
+      {
+        q: "Quelle est la première étape opérationnelle recommandée pour une entreprise souhaitant se mettre en conformité ?",
+        options: [
+          "Inventorier tous les systèmes d’IA utilisés",
+          "Déposer un dossier de marquage CE avant d’analyser ses usages",
+          "Supprimer tous les chatbots internes",
+          "Attendre le 2 août 2027 pour commencer"
+        ],
+        answer: 0
+      },
+      {
+        q: "Comment s’articulent l’AI Act, le RGPD et la norme ISO/IEC 42001 ?",
+        options: [
+          "Le respect de l’AI Act dispense du RGPD",
+          "La certification ISO 42001 vaut conformité automatique à l’AI Act",
+          "Ces trois textes ont des objets distincts et sont complémentaires",
+          "Le RGPD remplace intégralement l’AI Act en France"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "Parmi ces pratiques, laquelle est classée en « risque inacceptable » (interdite depuis le 2 février 2025) ?",
+        options: [
+          "L’exploitation de vulnérabilités et la manipulation préjudiciable",
+          "L’information transparente d’un utilisateur face à un chatbot",
+          "La conservation des journaux techniques d’un logiciel RH",
+          "La formation interne des salariés à la détection des biais"
+        ],
+        answer: 0
+      },
+      {
+        q: "Outre la documentation technique, que doit aussi garantir un système à haut risque en matière d’architecture et de fonctionnement ?",
+        options: [
+          "L’absence totale d’intervention humaine",
+          "Robustesse, cybersécurité, précision, gouvernance des données et traçabilité (journaux)",
+          "La gratuité d’accès pour tous les concurrents",
+          "L’hébergement exclusif hors de l’Union européenne"
+        ],
+        answer: 1
+      },
+      {
+        q: "Dans quel cas une entreprise située hors de l’UE est-elle tout de même soumise à l’AI Act ?",
+        options: [
+          "Uniquement si elle possède une filiale à Paris",
+          "Lorsque les résultats de ses systèmes d’IA sont utilisés dans l’Union européenne",
+          "Jamais, le règlement est purement territorial",
+          "Seulement si son chiffre d’affaires dépasse 1 milliard d’euros"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelles institutions participent à la gouvernance prévue par le règlement ?",
+        options: [
+          "Le Bureau européen de l’IA, le Comité européen de l’IA et les autorités nationales compétentes",
+          "Uniquement les tribunaux de commerce locaux",
+          "Uniquement les éditeurs privés de modèles GPAI",
+          "Exclusivement le Parlement européen au cas par cas"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quelles sont les trois priorités synthétiques à retenir pour les entreprises ?",
+        options: [
+          "Automatiser, Externaliser, Ignorer",
+          "Former, Encadrer, Démontrer",
+          "Limiter, Masquer, Facturer",
+          "Tester, Effacer, Recommencer"
+        ],
+        answer: 1
+      }
+    ]
+  ];
+
+  // === 3. ÉTAT & MOTEUR VOCAL SÉQUENTIEL ===
+  // Découpe chaque narration en phrases pour garantir que speechSynthesis lise 100 % du texte sans coupure
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null; // évite le garbage collection prématuré sur Chrome
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      // Toutes les phrases de la séquence sont terminées -> passage à la séquence suivante
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    // Mode avec voix active (prioritaire : attend strictement la fin de la parole)
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        // Secours uniquement en cas d'erreur technique du moteur vocal
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      // Secours si l'utilisateur a coupé le son : estime le temps de lecture de la phrase
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz approfondi — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation approfondie sur l’AI Act (Règlement UE 2024/1689) et la défense de vos droits.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  // Précharge les voix disponibles et initialise l'affichage
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>

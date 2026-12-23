@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation NIS 2 (Directive UE 2022/2555) – Lecture vocale intégrale & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .eurlex-link { color: var(--gold); text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed var(--gold); }
+    .eurlex-link:hover { opacity: .85; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Comprendre la Directive NIS 2. Protéger vos infrastructures et vos droits.</h1>
+      <div class="small">
+        Directive (UE) 2022/2555 • 8 séquences synchronisées sur la lecture vocale • Seuil : 4/5 •
+        <a class="eurlex-link" href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener noreferrer">Consulter sur EUR-Lex ↗</a>
+      </div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs de NIS 2</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz NIS 2 — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs de la Directive NIS 2",
+      points: [
+        "Directive (UE) 2022/2555 adoptée le 14 décembre 2022 (JO du 27 décembre 2022).",
+        "Abroge NIS 1 : échéance de transposition fixée au 17 octobre 2024, application au 18 octobre 2024.",
+        "Directive nécessitant une transposition en droit national par chaque État membre.",
+        "Objectif : assurer un niveau élevé commun de cybersécurité dans toute l’Union européenne."
+      ],
+      narration: "Bienvenue dans cette formation approfondie consacrée à NIS 2, la Directive européenne 2022 slash 2555 sur la cybersécurité. Adoptée le 14 décembre 2022 pour remplacer la première directive NIS, elle devait être transposée par les États membres au plus tard le 17 octobre 2024 pour une application à compter du 18 octobre 2024. Contrairement à un règlement directement applicable, une directive fixe des objectifs contraignants mis en œuvre via le droit national. Son ambition est d’élever durablement et de manière harmonisée le niveau commun de cybersécurité des réseaux et systèmes d’information dans toute l’Union européenne."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Les 18 secteurs, Entités Essentielles & Entités Importantes",
+      points: [
+        "Règle générale de taille : moyennes et grandes entreprises (≥ 50 salariés OU CA et bilan > 10 M€).",
+        "Annexe I (11 secteurs hautement critiques) : énergie, transports, banque, finance, santé, eau, numérique, TIC B2B, administration, espace.",
+        "Annexe II (7 autres secteurs critiques) : postal, déchets, chimie, agroalimentaire, industrie manufacturière, fournisseurs numériques, recherche.",
+        "Distinction : Entités Essentielles (EE) vs Entités Importantes (EI) selon le secteur et la taille."
+      ],
+      narration: "NIS 2 élargit considérablement le périmètre des organismes concernés en s’appuyant sur deux critères : le secteur d’activité et la taille. En règle générale, toute entreprise moyenne ou grande comptant au moins 50 salariés, ou réalisant un chiffre d’affaires et un bilan supérieurs à 10 millions d’euros dans l’un des 18 secteurs visés, est concernée. L’annexe 1 couvre onze secteurs hautement critiques comme l’énergie, la santé, les transports, l’eau, la banque ou les infrastructures numériques. L’annexe 2 ajoute sept secteurs critiques comme la chimie, l’agroalimentaire ou l’industrie manufacturière. Selon leur secteur et leur taille, les organisations sont classées en entités essentielles ou en entités importantes."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Gouvernance & Responsabilité des dirigeants (Article 20)",
+      points: [
+        "Les organes de direction doivent approuver les mesures de gestion des risques cybersécurité.",
+        "Ils doivent superviser leur mise en œuvre effective.",
+        "La responsabilité des dirigeants peut être engagée en cas de manquement.",
+        "Formation obligatoire en cybersécurité pour les dirigeants et sensibilisation régulière des salariés."
+      ],
+      narration: "Avec l’article 20, la cybersécurité cesse d’être un sujet purement technique pour devenir une responsabilité directe de la direction générale. Les organes de direction des entités essentielles et importantes doivent formellement approuver les mesures de gestion des risques cyber, en superviser la mise en œuvre et assumer leur responsabilité en cas de non-respect. La directive impose également aux membres des organes de direction de suivre des formations dédiées à la cybersécurité, afin d’acquérir les compétences nécessaires pour évaluer les risques, tout en encourageant une formation régulière similaire pour l’ensemble des collaborateurs."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Les 10 mesures de gestion des risques (Article 21)",
+      points: [
+        "Approche « tous risques » : politiques de sécurité, gestion des incidents, continuité d’activité et sauvegardes.",
+        "Sécurité de la chaîne d’approvisionnement (fournisseurs et prestataires directs) et gestion des vulnérabilités.",
+        "Évaluation de l’efficacité, pratiques d’hygiène informatique et formation.",
+        "Cryptographie/chiffrement, contrôle d’accès RH/actifs et authentification multifacteur (MFA)."
+      ],
+      narration: "L’article 21 impose aux entités de mettre en place des mesures techniques, opérationnelles et organisationnelles appropriées selon une approche tous risques. Dix domaines minimaux sont exigés : les politiques d’analyse des risques, la gestion des incidents, la continuité des activités avec sauvegardes et reprise après sinistre, la sécurité de la chaîne d’approvisionnement envers les fournisseurs directs, la sécurisation des développements et la gestion des vulnérabilités, l’évaluation de l’efficacité des mesures, l’hygiène informatique, la cryptographie et le chiffrement, la sécurité des accès et des ressources humaines, et enfin l’authentification multifacteur ainsi que des communications d’urgence sécurisées."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "Notification des incidents en 24h, 72h et 1 mois (Article 23)",
+      points: [
+        "Notification de tout incident important au CSIRT ou à l’autorité nationale compétente (en France : l’ANSSI).",
+        "Étape 1 (sous 24 heures) : alerte précoce (origine suspectée malveillante, impact transfrontalier).",
+        "Étape 2 (sous 72 heures) : notification d’incident (gravité, impact, indicateurs de compromission).",
+        "Étape 3 (sous 1 mois) : rapport final détaillé + information des clients si cybermenace importante."
+      ],
+      narration: "En cas de cyberattaque ou d’incident important perturbant gravement les services ou causant un préjudice majeur, l’article 23 impose une procédure stricte en trois temps auprès du CSIRT ou de l’autorité nationale compétente, comme l’ANSSI en France. Premièrement, une alerte précoce doit être envoyée sans retard et au plus tard dans les 24 heures suivant la prise de connaissance de l’incident. Deuxièmement, dans les 72 heures, une notification complète précise l’évaluation initiale et les indicateurs de compromission. Troisièmement, un rapport final détaillé est transmis dans un délai d’un mois. De plus, les utilisateurs doivent être alertés en cas de menace importante."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Défendre vos droits & Impact sur les sous-traitants",
+      points: [
+        "Pour les citoyens et usagers : continuité des services vitaux (santé, énergie, eau, transports, services publics).",
+        "Droit d’être informé d’une cybermenace importante et des mesures de protection à adopter.",
+        "Effet d’entraînement sur les PME : exigences contractuelles et audits imposés par les clients EE/EI.",
+        "Même hors seuils directs, maîtriser l’hygiène cyber et la réponse à incident devient un avantage concurrentiel."
+      ],
+      narration: "Comment NIS 2 protège-t-il concrètement vos droits ? En tant que citoyen et usager, vous bénéficiez d’une meilleure résilience des services essentiels à votre vie quotidienne, comme les hôpitaux, l’électricité, l’eau potable ou les transports, ainsi que d’un droit à l’alerte transparente lorsqu’une cybermenace importante peut vous affecter. Du côté économique, même si une PME compte moins de 50 salariés et n’est pas directement assujettie, elle est souvent concernée indirectement comme prestataire ou sous-traitant via l’obligation de sécurité de la chaîne d’approvisionnement imposée à ses grands clients."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Supervision, Contrôles & Sanctions (Articles 31 à 36)",
+      points: [
+        "Entités Essentielles (EE) : supervision ex ante et ex post (inspections, audits réguliers, contrôles ciblés).",
+        "Entités Importantes (EI) : supervision ex post (à la suite d’indices, preuves ou incidents).",
+        "Sanctions administratives EE : jusqu’à 10 M€ ou 2 % du chiffre d’affaires annuel mondial total.",
+        "Sanctions administratives EI : jusqu’à 7 M€ ou 1,4 % du CA mondial ; suspension possible des dirigeants (EE)."
+      ],
+      narration: "Le régime de contrôle et de sanctions distingue clairement les deux catégories d’acteurs. Les entités essentielles font l’objet d’une supervision proactive à la fois préventive et réactive, incluant des inspections et des audits de sécurité. Les entités importantes relèvent d’une supervision réactive déclenchée en cas d’indice de manquement ou d’incident. Les autorités peuvent émettre des injonctions contraignantes et, en dernier recours pour une entité essentielle, prononcer une interdiction temporaire d’exercer des fonctions de direction. Les amendes maximales atteignent 10 millions d’euros ou 2 pour cent du chiffre d’affaires mondial pour une entité essentielle, et 7 millions d’euros ou 1,4 pour cent pour une entité importante."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Plan d’action & Articulation NIS 2 / RGPD / DORA / AI Act",
+      points: [
+        "1. Déterminer son statut (EE, EI ou sous-traitant critique) • 2. Sensibiliser et former la direction.",
+        "3. Réaliser un gap analysis sur les 10 mesures de l’article 21 • 4. Mettre en place le processus de crise 24h/72h/1 mois.",
+        "5. Sécuriser les contrats et la chaîne d’approvisionnement • 6. Conserver les preuves de conformité.",
+        "Articulation : NIS 2 (cybersécurité générale) + RGPD (données perso) + DORA (finance) + AI Act (sécurité de l’IA)."
+      ],
+      narration: "Pour passer à l’action efficacement, commencez par vérifier si votre organisation relève du statut d’entité essentielle ou importante, puis impliquez immédiatement votre direction générale. Réalisez un audit d’écart face aux dix mesures de l’article 21, testez votre chaîne d’alerte à 24 heures, 72 heures et un mois, et encadrez vos prestataires critiques. Rappelez-vous enfin que NIS 2 complète les autres textes européens : une cyberattaque impliquant des données personnelles déclenche aussi le RGPD sous 72 heures, le secteur financier suit le règlement DORA, et l’AI Act exige la cybersécurité des systèmes d’IA à haut risque. Place maintenant au quiz !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "Quelle est la nature juridique de NIS 2 (Directive UE 2022/2555) par rapport au RGPD ou à l’AI Act ?",
+        options: [
+          "Un règlement directement applicable sans loi nationale",
+          "Une directive européenne nécessitant une transposition en droit national par chaque État membre",
+          "Une norme ISO facultative sans sanction financière",
+          "Un simple guide de bonnes pratiques réservé aux administrations"
+        ],
+        answer: 1
+      },
+      {
+        q: "Combien de secteurs d’activité sont couverts au total par les Annexes I et II de la directive NIS 2 ?",
+        options: [
+          "5 secteurs",
+          "10 secteurs",
+          "18 secteurs (11 secteurs hautement critiques et 7 autres secteurs critiques)",
+          "30 secteurs"
+        ],
+        answer: 2
+      },
+      {
+        q: "Selon l’article 20 de NIS 2, quelle responsabilité incombe aux organes de direction (dirigeants) ?",
+        options: [
+          "Aucune, seule l’équipe informatique est responsable",
+          "Approuver et superviser les mesures de gestion des risques cyber, suivre une formation et en répondre en cas de manquement",
+          "Rédiger eux-mêmes le code des pare-feu",
+          "Transférer toute responsabilité à leurs sous-traitants"
+        ],
+        answer: 1
+      },
+      {
+        q: "Dans quel délai maximal doit être envoyée l’alerte précoce au CSIRT ou à l’autorité compétente après la découverte d’un incident important (article 23) ?",
+        options: [
+          "Dans les 24 heures",
+          "Dans les 72 heures",
+          "Dans les 15 jours",
+          "Dans un délai d’un mois"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel est le plafond maximal d’amende administrative prévu pour une Entité Essentielle (EE) ?",
+        options: [
+          "2 millions d’euros ou 0,5 % du chiffre d’affaires",
+          "7 millions d’euros ou 1,4 % du chiffre d’affaires mondial",
+          "10 millions d’euros ou 2 % du chiffre d’affaires annuel mondial total",
+          "35 millions d’euros ou 7 % du chiffre d’affaires mondial"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "À partir de quels seuils généraux une entreprise d’un secteur visé entre-t-elle dans le champ de NIS 2 (règle de la moyenne entreprise) ?",
+        options: [
+          "10 salariés ou 2 millions d’euros de chiffre d’affaires",
+          "50 salariés ou chiffre d’affaires et total de bilan supérieurs à 10 millions d’euros",
+          "500 salariés obligatoirement",
+          "1 milliard d’euros de capitalisation boursière"
+        ],
+        answer: 1
+      },
+      {
+        q: "Parmi les 10 mesures de l’article 21, laquelle concerne directement la relation avec les fournisseurs et prestataires ?",
+        options: [
+          "La sécurité de la chaîne d’approvisionnement",
+          "La tarification des produits grand public",
+          "L’interdiction des logiciels européens",
+          "La suppression des sauvegardes"
+        ],
+        answer: 0
+      },
+      {
+        q: "Après l’alerte précoce à 24 heures, dans quel délai doit être transmise la notification d’incident contenant l’évaluation initiale et les indicateurs de compromission ?",
+        options: [
+          "Dans les 24 heures",
+          "Dans les 72 heures",
+          "Dans les 6 mois",
+          "Uniquement sur décision de justice"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle est la différence de contrôle entre une Entité Essentielle (EE) et une Entité Importante (EI) ?",
+        options: [
+          "Les EI ne sont jamais contrôlées",
+          "Les EE subissent une supervision ex ante et ex post, tandis que les EI sont soumises à une supervision ex post",
+          "Les EI sont contrôlées tous les jours, contrairement aux EE",
+          "Seules les EE doivent notifier leurs incidents"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le plafond maximal d’amende administrative prévu pour une Entité Importante (EI) ?",
+        options: [
+          "1 million d’euros ou 0,5 % du chiffre d’affaires",
+          "7 millions d’euros ou 1,4 % du chiffre d’affaires annuel mondial total",
+          "10 millions d’euros ou 2 % du chiffre d’affaires mondial",
+          "20 millions d’euros ou 4 % du chiffre d’affaires mondial"
+        ],
+        answer: 1
+      }
+    ],
+    [
+      {
+        q: "Dans quel délai doit être remis le rapport final détaillé suivant la notification d’un incident important (article 23) ?",
+        options: [
+          "Sous 48 heures",
+          "Sous 7 jours",
+          "Dans un délai d’un mois",
+          "Dans un délai d’un an"
+        ],
+        answer: 2
+      },
+      {
+        q: "Quelles mesures techniques figurent explicitement parmi les 10 exigences minimales de l’article 21 ?",
+        options: [
+          "L’authentification multifacteur (MFA), la cryptographie/chiffrement, les sauvegardes et l’hygiène informatique",
+          "L’interdiction d’utiliser internet dans les bureaux",
+          "La publication des mots de passe en open source",
+          "Le stockage sur disquettes uniquement"
+        ],
+        answer: 0
+      },
+      {
+        q: "Une petite entreprise de moins de 50 salariés peut-elle être impactée par NIS 2 ?",
+        options: [
+          "Non, elle est totalement à l’abri de toute exigence cyber",
+          "Oui, notamment de façon indirecte en tant que prestataire ou fournisseur via la sécurité de la chaîne d’approvisionnement d’un client EE/EI",
+          "Uniquement si elle opère hors d’Europe",
+          "Uniquement dans le secteur agricole"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle mesure exceptionnelle peut viser un dirigeant d’une Entité Essentielle en dernier recours en cas de non-respect persistant des injonctions ?",
+        options: [
+          "Une interdiction temporaire d’exercer des fonctions de direction au sein de cette entité",
+          "La confiscation automatique de son passeport",
+          "L’exonération de toutes les obligations de l’article 21",
+          "Un transfert vers le statut d’Entité Importante"
+        ],
+        answer: 0
+      },
+      {
+        q: "Lorsqu’une cyberattaque sur une entité NIS 2 entraîne aussi une fuite de données personnelles, quelle règle s’applique ?",
+        options: [
+          "NIS 2 dispense totalement d’informer la CNIL au titre du RGPD",
+          "Les obligations se cumulent : notification NIS 2 au CSIRT/autorité cyber et notification RGPD à l’autorité de protection des données sous 72h",
+          "Seul le RGPD s’applique sans notification cyber",
+          "Aucune notification n’est requise"
+        ],
+        answer: 1
+      }
+    ]
+  ];
+
+  // === 3. MOTEUR VOCAL SÉQUENTIEL ===
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null;
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences NIS 2 ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz NIS 2 — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation sur la Directive NIS 2 (2022/2555) et ses exigences de cybersécurité.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>

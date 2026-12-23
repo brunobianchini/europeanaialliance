@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation Data Act (Règlement UE 2023/2854) – Lecture vocale intégrale & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .eurlex-link { color: var(--gold); text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed var(--gold); }
+    .eurlex-link:hover { opacity: .85; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Comprendre le Data Act. Défendre vos droits sur vos données.</h1>
+      <div class="small">
+        Règlement (UE) 2023/2854 • 8 séquences synchronisées sur la lecture vocale • Seuil : 4/5 •
+        <a class="eurlex-link" href="https://eur-lex.europa.eu/eli/reg/2023/2854/oj" target="_blank" rel="noopener noreferrer">Consulter sur EUR-Lex ↗</a>
+      </div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs du Data Act</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz Data Act — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs du Data Act",
+      points: [
+        "Règlement (UE) 2023/2854 adopté le 13 décembre 2023 (JO du 22 décembre 2023).",
+        "Entré en vigueur le 11 janvier 2024 ; application générale depuis le 12 septembre 2025.",
+        "Règles harmonisées sur l’accès équitable aux données et leur utilisation (B2C, B2B, B2G, Cloud).",
+        "Primauté du RGPD pour les données personnelles et limitation du droit sui generis sur les bases de données (article 43)."
+      ],
+      narration: "Bienvenue dans cette formation approfondie sur le Data Act, le Règlement européen 2023 slash 2854 concernant l’accès équitable aux données et leur utilisation. Adopté le 13 décembre 2023 et applicable de manière générale depuis le 12 septembre 2025, ce texte rééquilibre la valeur créée par les données dans l’économie numérique. Il précise clairement qui peut accéder aux données générées par les objets connectés, protège les entreprises contre les clauses abusives, facilite le changement de fournisseur cloud et complète pleinement le RGPD, qui reste prioritaire pour toute donnée personnelle. L’article 43 empêche d’ailleurs d’invoquer le droit sui generis sur les bases de données pour bloquer l’accès aux données générées par un objet connecté."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Objets connectés (IoT) : Droit d’accès de l’utilisateur (Articles 3 et 4)",
+      points: [
+        "Conception accessible par défaut (access by design, article 3 §1) : produits mis sur le marché après le 12 septembre 2026.",
+        "Information précontractuelle obligatoire sur la nature, le volume et la fréquence des données générées.",
+        "Droit de l’utilisateur (particulier ou entreprise) d’accéder gratuitement et facilement aux données brutes et prétraitées (article 4).",
+        "Le détenteur de données ne peut utiliser les données non personnelles générées qu’en vertu d’un contrat avec l’utilisateur."
+      ],
+      narration: "Premier pilier du Data Act : le partage des données des produits connectés et des services connexes, comme les voitures, appareils électroménagers ou machines industrielles. Pour les nouveaux produits mis sur le marché après le 12 septembre 2026, les fabricants doivent concevoir l’objet de manière à rendre les données directement et gratuitement accessibles par défaut selon l’article 3. Lorsque l’accès direct n’est pas possible, l’article 4 garantit à l’utilisateur le droit d’obtenir gratuitement et sans retard injustifié ces données brutes et prétraitées. De plus, le fabricant ou détenteur ne peut exploiter les données non personnelles générées qu’avec l’accord contractuel de l’utilisateur."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Partage avec des tiers, PME & Secrets d’affaires (Articles 5 à 7)",
+      points: [
+        "Droit pour l’utilisateur de demander le partage de ses données avec un tiers (ex. réparateur, assureur, maintenance) gratuitement pour lui.",
+        "Conditions FRAND envers le tiers ; compensation plafonnée aux coûts directs si le tiers est une PME ou un organisme de recherche.",
+        "Exclusion des contrôleurs d’accès (gatekeepers DMA) du statut de tiers bénéficiaire (article 5 §3).",
+        "Exemption des micro et petites entreprises (article 7) + mécanisme de protection des secrets d’affaires."
+      ],
+      narration: "Selon l’article 5, l’utilisateur peut également exiger du détenteur qu’il partage ses données directement avec un tiers de son choix, par exemple un réparateur indépendant, un assureur ou un prestataire de maintenance. Ce partage est gratuit pour l’utilisateur, et soumis à des conditions équitables, raisonnables et non discriminatoires pour le tiers, avec une compensation plafonnée aux coûts réels lorsqu’il s’agit d’une PME ou d’un organisme de recherche. Attention : les géants désignés contrôleurs d’accès au titre du DMA sont exclus de ce droit de réception afin d’éviter toute concentration excessive. Enfin, les micro et petites entreprises sont en principe exemptées de ces obligations, et les secrets d’affaires restent protégés par des mesures de confidentialité."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Clauses contractuelles abusives entre entreprises (Article 13)",
+      points: [
+        "Protection des entreprises (notamment PME) contre les déséquilibres imposés unilatéralement.",
+        "Toute clause abusive imposée unilatéralement sur l’accès aux données, leur utilisation ou la responsabilité est non contraignante (nulle).",
+        "Liste noire (toujours abusives) : exclusion de faute lourde, restriction unilatérale des recours, interprétation unilatérale du contrat.",
+        "Liste grise (présumées abusives) + échéance au 12 septembre 2027 pour certains anciens contrats à durée longue."
+      ],
+      narration: "Dans les relations entre entreprises, l’article 13 instaure un bouclier contre les clauses contractuelles abusives en matière d’accès et d’utilisation des données. Lorsqu’une entreprise impose unilatéralement une clause manifestement inéquitable à un partenaire commercial, cette clause est réputée non contraignante, donc nulle. Le règlement établit une liste noire de clauses toujours abusives, comme l’exclusion de responsabilité en cas de faute lourde ou le droit exclusif d’interpréter le contrat, ainsi qu’une liste grise de clauses présumées abusives. Ce mécanisme protège concrètement les PME face aux acteurs dominants."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "Accès du secteur public en cas de besoin exceptionnel (Articles 14 à 22)",
+      points: [
+        "Obligation encadrée de mise à disposition de données par le secteur privé aux organismes publics ou institutions de l’UE.",
+        "Deux cas de « besoin exceptionnel » : urgence publique (catastrophe, crise sanitaire, cyberincident) ou mission d’intérêt public spécifique.",
+        "Gratuité en cas d’urgence publique (sauf micro/petites entreprises) ; données non personnelles uniquement pour les autres missions publiques.",
+        "Demandes proportionnées, motivées, transparentes et soumises à un devoir de suppression après usage."
+      ],
+      narration: "Le chapitre 5 encadre le partage de données entre entreprises et organismes du secteur public en cas de besoin exceptionnel. Une autorité publique ou une institution de l’Union peut demander des données ciblées soit pour répondre à une urgence publique, comme une catastrophe naturelle, une crise sanitaire ou un incident majeur, soit pour accomplir une mission légale d’intérêt public lorsque les données non personnelles ne peuvent être obtenues autrement. Les demandes doivent être strictement proportionnées et motivées, la mise à disposition est en principe gratuite en cas d’urgence publique, et les données doivent être supprimées dès que l’objectif est atteint."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Changement de fournisseur Cloud & Suppression des frais (Articles 23 à 31)",
+      points: [
+        "Faciliter le passage d’un fournisseur cloud ou edge à un autre, ou vers une infrastructure sur site / multi-cloud.",
+        "Préavis client maximal de 2 mois ; période de transition de principe de 30 jours et récupération des données d’au moins 30 jours.",
+        "Période transitoire (jusqu’au 11 janvier 2027) : frais de changement plafonnés aux coûts directement liés.",
+        "À compter du 12 janvier 2027 (article 29) : suppression totale des frais de changement et de sortie des données (0 €)."
+      ],
+      narration: "Le chapitre 6 libère les clients des fournisseurs de services de traitement de données, c’est-à-dire du cloud et de l’edge computing. Le Data Act supprime les obstacles contractuels, techniques et commerciaux qui verrouillent les entreprises chez un seul prestataire. Le préavis demandé au client ne peut pas dépasser deux mois, avec une période de transition maximale de principe de trente jours et au moins trente jours pour récupérer ses données. Surtout, l’article 29 met fin aux frais de changement de fournisseur et aux frais de sortie des données : après une phase de plafonnement transitoire, ces frais sont totalement supprimés, à zéro euro, à compter du 12 janvier 2027."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Transferts illicites, Interopérabilité & Smart Contracts (Articles 32 à 36)",
+      points: [
+        "Protection des données non personnelles stockées dans l’UE contre tout accès ou transfert gouvernemental illicite de pays tiers (article 32).",
+        "Exigences d’interopérabilité pour les espaces européens communs de données et services cloud.",
+        "Normes essentielles pour les contrats intelligents (smart contracts, article 36) exécutant le partage de données.",
+        "Exigences : robustesse, archivage, cohérence et mécanisme d’arrêt sécurisé (kill switch)."
+      ],
+      narration: "Les chapitres 7 et 8 renforcent la souveraineté et la compatibilité technique des données. L’article 32 protège les données non personnelles détenues dans l’Union européenne contre les demandes d’accès ou de transfert émanant de gouvernements de pays tiers qui entreraient en conflit avec le droit européen ou national. Par ailleurs, le règlement fixe des exigences essentielles d’interopérabilité pour les espaces communs européens de données et les services cloud. Enfin, l’article 36 encadre les contrats intelligents utilisés pour automatiser le partage de données, en imposant leur robustesse, leur archivage et l’existence d’un mécanisme d’interruption ou d’arrêt sécurisé."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Défendre vos droits, Gouvernance & Articulation des règlements",
+      points: [
+        "Autorités nationales compétentes et coordinateur des données ; autorités RGPD (CNIL en France) compétentes pour les données personnelles.",
+        "Droit de déposer plainte (article 38) et droit à un recours juridictionnel effectif (article 39).",
+        "Sanctions nationales effectives et dissuasives (article 40) + amendes RGPD (jusqu’à 20 M€ / 4 % CA) pour les volets données personnelles.",
+        "Cohérence européenne : Data Act + RGPD + DMA + DSA + AI Act."
+      ],
+      narration: "Pour défendre vos droits, chaque État membre désigne des autorités compétentes et un coordinateur des données, tandis que les autorités de protection des données comme la CNIL conservent leur pleine compétence sur les données personnelles et peuvent appliquer les amendes du RGPD jusqu’à 20 millions d’euros ou 4 pour cent du chiffre d’affaires mondial. Tout utilisateur ou entreprise peut déposer plainte auprès de l’autorité compétente selon l’article 38 et exercer un recours en justice. En pratique, le Data Act s’articule directement avec le RGPD, le DMA, le DSA et l’AI Act pour faire circuler les données en Europe de manière juste, sécurisée et maîtrisée. Place maintenant au quiz !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "À partir de quelle date le Data Act (Règlement UE 2023/2854) est-il entré en application générale ?",
+        options: [
+          "Le 25 mai 2018",
+          "Le 17 février 2024",
+          "Le 12 septembre 2025",
+          "Le 12 janvier 2027"
+        ],
+        answer: 2
+      },
+      {
+        q: "Quel droit fondamental le Data Act reconnaît-il à l’utilisateur d’un produit connecté (objet IoT) ?",
+        options: [
+          "Uniquement le droit de revendre le brevet du fabricant",
+          "Le droit d’accéder gratuitement aux données générées par son utilisation et de les faire partager avec un tiers de son choix",
+          "Le droit de supprimer le système d’exploitation de tous les autres clients",
+          "Aucun droit si l’utilisateur est une entreprise"
+        ],
+        answer: 1
+      },
+      {
+        q: "Une entreprise désignée comme « contrôleur d’accès » au titre du DMA peut-elle recevoir des données comme tiers bénéficiaire à la demande d’un utilisateur (article 5 §3) ?",
+        options: [
+          "Oui, en priorité absolue",
+          "Non, les contrôleurs d’accès désignés au titre du DMA sont exclus du statut de tiers bénéficiaire",
+          "Oui, moyennant une taxe européenne",
+          "Uniquement pour les données de santé"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que deviennent les frais de changement de fournisseur cloud (« switching charges », article 29) à partir du 12 janvier 2027 ?",
+        options: [
+          "Ils sont doublés pour financer la cybersécurité",
+          "Ils sont totalement supprimés (ramenés à 0 euro)",
+          "Ils sont plafonnés à 10 % du contrat annuel",
+          "Ils restent libres sans aucun plafond"
+        ],
+        answer: 1
+      },
+      {
+        q: "En cas de conflit entre le Data Act et le RGPD sur des données à caractère personnel, quelle règle s’applique ?",
+        options: [
+          "Le Data Act abroge le RGPD pour les objets connectés",
+          "Le RGPD s’applique pleinement et prévaut en cas de conflit",
+          "Le fabricant choisit le texte qu’il préfère",
+          "Aucune protection ne s’applique aux données mixtes"
+        ],
+        answer: 1
+      }
+    ],
+    [
+      {
+        q: "À partir de quelle date les nouveaux produits connectés mis sur le marché doivent-ils respecter l’accessibilité directe dès la conception (« access by design », article 3 §1) ?",
+        options: [
+          "Après le 11 janvier 2024",
+          "Après le 12 septembre 2025",
+          "Après le 12 septembre 2026",
+          "Après le 2 août 2030"
+        ],
+        answer: 2
+      },
+      {
+        q: "Lorsqu’un détenteur met des données à disposition d’une PME désignée comme tiers par l’utilisateur (article 9), comment est encadrée la compensation financière ?",
+        options: [
+          "Le détenteur peut fixer un tarif arbitraire sans limite",
+          "La compensation ne peut pas dépasser les coûts directement liés à la mise à disposition des données",
+          "C’est l’utilisateur final qui doit payer le tiers",
+          "Le partage vers une PME est interdit"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que prévoit l’article 13 du Data Act à propos des clauses contractuelles abusives imposées unilatéralement entre entreprises ?",
+        options: [
+          "Elles sont valables dès qu’elles figurent en petits caractères",
+          "Elles sont non contraignantes (nulles) pour protéger les partenaires commerciaux, notamment les PME",
+          "Elles s’appliquent pendant au moins 10 ans",
+          "Elles sont réservées aux contrats publics"
+        ],
+        answer: 1
+      },
+      {
+        q: "Dans quelle situation un organisme du secteur public peut-il exiger des données d’une entreprise privée au titre du chapitre V ?",
+        options: [
+          "Pour toute étude commerciale de routine",
+          "Uniquement en cas de « besoin exceptionnel » (urgence publique ou mission légale spécifique pour données non personnelles)",
+          "Pour surveiller les concurrents européens",
+          "Sans aucun motif ni limite de durée"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle exigence technique l’article 36 impose-t-il aux contrats intelligents (« smart contracts ») exécutant des accords de partage de données ?",
+        options: [
+          "L’impossibilité absolue de les arrêter une fois lancés",
+          "Robustesse, archivage, cohérence et capacité d’interruption ou d’arrêt sécurisé",
+          "L’utilisation exclusive d’une blockchain privée américaine",
+          "L’absence de toute documentation technique"
+        ],
+        answer: 1
+      }
+    ],
+    [
+      {
+        q: "Pourquoi l’article 43 du Data Act restreint-il le droit « sui generis » sur les bases de données ?",
+        options: [
+          "Pour supprimer le droit d’auteur sur les logiciels",
+          "Pour éviter qu’un fabricant ne l’invoque afin de bloquer l’accès aux données générées par un produit connecté ou un service connexe",
+          "Pour obliger toutes les entreprises à publier leur code source",
+          "Pour autoriser les contrôleurs d’accès DMA à aspirer toutes les données"
+        ],
+        answer: 1
+      },
+      {
+        q: "Un fabricant peut-il utiliser les données non personnelles générées par l’utilisateur d’un objet connecté sans son accord ?",
+        options: [
+          "Oui, il en est propriétaire exclusif par défaut",
+          "Non, il ne peut utiliser ces données non personnelles qu’en vertu d’un contrat conclu avec l’utilisateur",
+          "Oui, s’il attend 30 jours après l’achat",
+          "Uniquement si l’utilisateur est un particulier"
+        ],
+        answer: 1
+      },
+      {
+        q: "Lors d’un changement de fournisseur cloud (article 25), quel est le délai maximal de préavis que le fournisseur peut imposer au client ?",
+        options: [
+          "24 heures",
+          "2 mois maximum (avec une période de transition de principe de 30 jours)",
+          "12 mois",
+          "3 ans"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que vise l’article 32 du Data Act concernant les données non personnelles stockées dans l’Union européenne ?",
+        options: [
+          "Imposer leur copie sur des serveurs hors Europe",
+          "Protéger ces données contre les accès ou transferts internationaux illicites demandés par des gouvernements de pays tiers",
+          "Interdire le chiffrement des données non personnelles",
+          "Rendre ces données accessibles publiquement à tout internaute"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelles sanctions peuvent s’appliquer si un manquement au Data Act concerne des données à caractère personnel (chapitres II, III ou V) ?",
+        options: [
+          "Un simple avertissement sans amende",
+          "Les autorités de protection des données (comme la CNIL) peuvent infliger les amendes prévues par le RGPD (jusqu’à 20 M€ ou 4 % du CA mondial)",
+          "Une amende fixe de 1 500 €",
+          "Aucune sanction si le contrat mentionne le Data Act"
+        ],
+        answer: 1
+      }
+    ]
+  ];
+
+  // === 3. MOTEUR VOCAL SÉQUENTIEL ===
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null;
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences Data Act ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz Data Act — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation sur le Data Act (Règlement UE 2023/2854) et maîtrisez vos droits sur les données.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>

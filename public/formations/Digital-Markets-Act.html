@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation DMA (Règlement UE 2022/1925) – Lecture vocale intégrale & Quiz</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #3a86ff;
+      --gold: #ffbe0b;
+      --ok: #2ec4b6;
+      --bad: #e63946;
+      --text: #f8f9fa;
+      --muted: #b8c4d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding: 24px; }
+    .container { max-width: 940px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .badge { background: rgba(58,134,255,.2); border: 1px solid var(--accent); color: #9ec5ff; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; }
+    .eurlex-link { color: var(--gold); text-decoration: none; font-size: 0.85rem; border-bottom: 1px dashed var(--gold); }
+    .eurlex-link:hover { opacity: .85; }
+    .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); margin-bottom: 20px; }
+    .stage {
+      background: linear-gradient(135deg, #0f1b3d, #162447);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-tag { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; }
+    .slide-title { font-size: 1.55rem; margin: 8px 0 12px; }
+    .slide-points { margin: 0; padding-left: 20px; color: var(--muted); }
+    .slide-points li { margin-bottom: 8px; }
+    .subtitle-box {
+      margin-top: 18px;
+      background: rgba(0,0,0,.48);
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.96rem;
+      color: #a8b5cc;
+    }
+    .sentence-active { color: #ffffff; font-weight: 600; background: rgba(58,134,255,.22); padding: 1px 4px; border-radius: 4px; }
+    .sentence-done { color: #d6e4ff; }
+    .controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    button:hover:not(:disabled) { opacity: .9; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-secondary { background: #33415c; }
+    .btn-success { background: var(--ok); color: #081c15; }
+    .progress-wrap { flex: 1; min-width: 180px; background: rgba(255,255,255,.12); height: 10px; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--gold); transition: width .35s ease; }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--gold); }
+    .hidden { display: none; }
+    .question { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .option {
+      display: block;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .option:hover { background: rgba(58,134,255,.15); }
+    .option input { margin-right: 10px; }
+    .alert { padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 600; }
+    .alert-bad { background: rgba(230,57,70,.2); border: 1px solid var(--bad); color: #ffb3ba; }
+    .alert-ok { background: rgba(46,196,182,.2); border: 1px solid var(--ok); color: #b7f5ee; }
+    .small { font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1 style="margin:0; font-size:1.55rem;">Comprendre le Digital Markets Act (DMA). Défendre vos droits.</h1>
+      <div class="small">
+        Règlement (UE) 2022/1925 • 8 séquences synchronisées sur la lecture vocale • Seuil : 4/5 •
+        <a class="eurlex-link" href="https://eur-lex.europa.eu/eli/reg/2022/1925/oj" target="_blank" rel="noopener noreferrer">Consulter sur EUR-Lex ↗</a>
+      </div>
+    </div>
+    <span class="badge" id="attemptBadge">Quiz n°1 • Tentative 1</span>
+  </header>
+
+  <!-- SECTION VIDEO -->
+  <section class="card" id="videoSection">
+    <div class="stage">
+      <div>
+        <div class="slide-tag" id="slideTag">Séquence 1 / 8</div>
+        <h2 class="slide-title" id="slideTitle">Cadre juridique & Objectifs du DMA</h2>
+        <ul class="slide-points" id="slidePoints"></ul>
+      </div>
+      <div class="subtitle-box" id="subtitleBox">
+        Appuyez sur « Lancer la formation » pour démarrer la lecture vocale intégrale des 8 séquences.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="playPauseBtn">▶ Lancer la formation</button>
+      <button id="voiceToggleBtn" class="btn-secondary">🔊 Voix : Activée</button>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <span class="timer" id="statusDisplay">Séq. 1/8 • 00:00</span>
+      <button id="goQuizBtn" class="btn-success" disabled>Passer au Quiz →</button>
+    </div>
+    <p class="small" id="videoNotice" style="margin-top:10px;">
+      Chaque séquence attend la fin complète de la voix avant de passer à la suivante (durée libre selon le rythme vocal).
+    </p>
+  </section>
+
+  <!-- SECTION QUIZ -->
+  <section class="card hidden" id="quizSection">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="margin:0;" id="quizHeading">Quiz DMA — Série 1</h2>
+      <span class="small">5 questions • Minimum requis : 4/5</span>
+    </div>
+    <form id="quizForm" style="margin-top:16px;"></form>
+    <div class="controls">
+      <button id="submitQuizBtn">Valider mes réponses</button>
+    </div>
+    <div id="quizFeedback"></div>
+  </section>
+</div>
+
+<script>
+  // === 1. LES 8 SÉQUENCES ===
+  const SLIDES = [
+    {
+      tag: "Séquence 1 / 8",
+      title: "Cadre juridique & Objectifs du Digital Markets Act",
+      points: [
+        "Règlement (UE) 2022/1925 adopté le 14 septembre 2022 (JO du 12 octobre 2022).",
+        "Applicable à partir du 2 mai 2023 (mise en conformité effective 6 mois après désignation).",
+        "Garantir des marchés numériques contestables et équitables dans l’UE.",
+        "Régulation ex ante complétant le droit européen de la concurrence."
+      ],
+      narration: "Bienvenue dans cette formation approfondie dédiée au Digital Markets Act, ou DMA, le Règlement européen 2022 slash 1925 sur les marchés numériques. Adopté le 14 septembre 2022 et applicable depuis le 2 mai 2023, ce texte poursuit un objectif central : garantir des marchés numériques contestables et équitables dans toute l’Union européenne. Contrairement au droit classique de la concurrence qui intervient après coup, le DMA instaure des obligations préventives claires pour empêcher les abus des géants du numérique."
+    },
+    {
+      tag: "Séquence 2 / 8",
+      title: "Services essentiels & Contrôleurs d’accès (Gatekeepers)",
+      points: [
+        "10 services de plateforme essentiels : intermédiation, recherche, réseaux sociaux, vidéos, messageries, OS, navigateurs, assistants, cloud, publicité.",
+        "Seuils financiers (article 3) : 7,5 Md€ de CA dans l’UE ou 75 Md€ de capitalisation, dans au moins 3 États membres.",
+        "Seuils d’utilisateurs (article 3) : 45 millions d’utilisateurs finaux mensuels et 10 000 entreprises utilisatrices annuelles sur 3 exercices.",
+        "Délai de mise en conformité : 6 mois après la décision de désignation par la Commission."
+      ],
+      narration: "Le DMA vise spécifiquement les contrôleurs d’accès, appelés gatekeepers, qui exploitent au moins un des dix services de plateforme essentiels : places de marché, boutiques d’applications, moteurs de recherche, réseaux sociaux, plateformes vidéo, messageries, systèmes d’exploitation, navigateurs, assistants virtuels, cloud et publicité en ligne. Un acteur est présumé contrôleur d’accès lorsqu’il réalise au moins 7,5 milliards d’euros de chiffre d’affaires dans l’Union ou atteint 75 milliards d’euros de capitalisation dans au moins trois États membres, tout en comptant plus de 45 millions d’utilisateurs finaux mensuels et 10 000 entreprises utilisatrices par an. Une fois désigné, il dispose de six mois pour se conformer."
+    },
+    {
+      tag: "Séquence 3 / 8",
+      title: "Obligations directement applicables (Article 5)",
+      points: [
+        "Croisement de données personnelles interdit sans consentement RGPD libre, éclairé et univoque (article 5 §2).",
+        "Fin des clauses de parité tarifaire et des restrictions anti-pilotage / anti-steering (articles 5 §3–4).",
+        "Interdiction d’imposer un système de paiement, d’identification ou un navigateur maison (article 5 §7).",
+        "Transparence des prix et rémunérations publicitaires pour annonceurs et éditeurs (articles 5 §9–10)."
+      ],
+      narration: "L’article 5 fixe des obligations et interdictions directement applicables aux contrôleurs d’accès. Premièrement, ils ne peuvent plus croiser ou combiner vos données personnelles entre différents services ou avec des données tierces sans votre consentement libre, spécifique, éclairé et univoque au sens du RGPD. Deuxièmement, ils ne peuvent plus empêcher les entreprises utilisatrices de proposer de meilleurs prix sur d’autres canaux, ni bloquer la promotion d’offres et la conclusion de contrats hors plateforme gratuitement. Troisièmement, ils ne peuvent plus imposer leur propre système de paiement ou d’identification, et doivent assurer une transparence totale des tarifs publicitaires."
+    },
+    {
+      tag: "Séquence 4 / 8",
+      title: "Libre choix, concurrence loyale & données (Article 6)",
+      points: [
+        "Interdiction d’utiliser les données non publiques des vendeurs pour les concurrencer (article 6 §2).",
+        "Désinstallation facile des applis préinstallées et écran de choix du navigateur/moteur par défaut (article 6 §3).",
+        "Ouverture aux boutiques d’applications tierces et au sideloading (article 6 §4).",
+        "Interdiction de l’autofavoritisme (article 6 §5), portabilité temps réel (article 6 §9) et accès FRAND (article 6 §12)."
+      ],
+      narration: "L’article 6 renforce le libre choix et la loyauté des marchés. Un contrôleur d’accès ne peut plus exploiter les données non publiques des entreprises tierces pour concurrencer leurs produits. Les utilisateurs doivent pouvoir désinstaller facilement les applications préinstallées et choisir leur navigateur, moteur de recherche ou assistant virtuel via des écrans de choix. Les systèmes d’exploitation doivent permettre l’installation d’applications et de boutiques tierces. De plus, l’autofavoritisme dans les classements est interdit, les utilisateurs bénéficient d’une portabilité des données en temps réel et gratuite, et l’accès aux boutiques d’applications ou moteurs de recherche doit rester équitable et non discriminatoire."
+    },
+    {
+      tag: "Séquence 5 / 8",
+      title: "Messageries, Concentrations & Profilage (Articles 7, 14 et 15)",
+      points: [
+        "Interopérabilité gratuite et progressive des messageries (article 7) : messages texte, groupes, puis appels.",
+        "Notification obligatoire à la Commission de tout projet de concentration numérique (article 14).",
+        "Même en dessous des seuils européens ou nationaux du contrôle des concentrations.",
+        "Audit indépendant annuel des techniques de profilage des consommateurs (article 15)."
+      ],
+      narration: "Le DMA innove également sur trois volets majeurs. D’abord, selon l’article 7, les services de messagerie d’un contrôleur d’accès doivent devenir interopérables gratuitement avec les fournisseurs concurrents qui en font la demande, de façon progressive pour les messages, les groupes puis les appels. Ensuite, selon l’article 14, un contrôleur d’accès doit informer la Commission européenne de tout projet de rachat ou de fusion dans le numérique, même si l’opération est sous les seuils classiques de contrôle des concentrations. Enfin, selon l’article 15, il doit soumettre ses techniques de profilage des consommateurs à un audit indépendant annuel."
+    },
+    {
+      tag: "Séquence 6 / 8",
+      title: "Défendre vos droits : Consommateurs & Entreprises",
+      points: [
+        "Utilisateurs finaux : désinstaller les applis par défaut, choisir son navigateur/boutique, refuser le pistage croisé.",
+        "Portabilité continue des données et interopérabilité entre messageries sans perdre ses contacts.",
+        "Entreprises utilisatrices : liberté tarifaire, communication directe avec les clients hors appli, accès aux données.",
+        "Protection contre l’autofavoritisme, l’accès discriminatoire et les frais imposés hors plateforme."
+      ],
+      narration: "Concrètement, comment le DMA défend-il vos droits au quotidien ? En tant que citoyen et consommateur, vous gagnez une vraie liberté de choix : vous pouvez supprimer les applications imposées, sélectionner un navigateur ou un moteur de recherche alternatif, installer des logiciels hors boutique officielle, refuser le croisement publicitaire de vos données sans perte de service et récupérer vos données en continu. En tant qu’entreprise, développeur ou vendeur en ligne, vous êtes protégé contre le copiage déloyal de vos offres, vous pouvez orienter gratuitement vos clients vers votre propre site et exiger un traitement équitable dans les classements."
+    },
+    {
+      tag: "Séquence 7 / 8",
+      title: "Gouvernance, Enquêtes & Sanctions (Articles 18 à 39)",
+      points: [
+        "Commission européenne : autorité unique d’exécution du DMA (avec appui des autorités nationales).",
+        "Amendes (article 30) : jusqu’à 10 % du CA annuel mondial total ; jusqu’à 20 % en cas de récidive dans les 8 ans.",
+        "Jusqu’à 1 % du CA mondial pour infos inexactes/obstacle ; astreintes jusqu’à 5 % du CA journalier moyen.",
+        "Non-respect systématique (3 infractions en 8 ans, article 18) : mesures comportementales ou structurelles (cession)."
+      ],
+      narration: "Pour garantir une application uniforme et rapide, la Commission européenne est l’autorité unique chargée de faire respecter le DMA, en lien avec les autorités nationales compétentes. En cas de non-conformité, les sanctions prévues à l’article 30 sont particulièrement dissuasives : les amendes peuvent atteindre 10 pour cent du chiffre d’affaires annuel mondial total, et jusqu’à 20 pour cent en cas de récidive dans les huit ans. Des amendes jusqu’à 1 pour cent visent les informations trompeuses et des astreintes peuvent atteindre 5 pour cent du chiffre d’affaires journalier. En cas de non-respect systématique, la Commission peut même imposer des mesures structurelles comme une cession d’activités."
+    },
+    {
+      tag: "Séquence 8 / 8",
+      title: "Plan d’action & Articulation DMA / DSA / RGPD / AI Act",
+      points: [
+        "Contrôleurs d’accès : adapter les écrans de choix, les flux de consentement, les API d’interopérabilité et le reporting.",
+        "Entreprises & utilisateurs : connaître ses nouveaux droits (anti-steering, portabilité, accès FRAND) et signaler les manquements.",
+        "Quadrilogue européen : DMA (concurrence ex ante) + DSA (contenus & modération) + RGPD (données) + AI Act (IA).",
+        "Quatre textes complémentaires protégeant les droits fondamentaux et l’innovation en Europe."
+      ],
+      narration: "En conclusion, le DMA redessine durablement l’équilibre économique du numérique. Les contrôleurs d’accès doivent adapter leurs architectures techniques, leurs conditions contractuelles et leurs flux de consentement, tandis que les entreprises européennes et les utilisateurs peuvent exercer activement leurs nouveaux droits et saisir la Commission ou les autorités nationales en cas de blocage. Ce règlement forme avec le DSA, le RGPD et l’AI Act un socle européen cohérent pour un numérique ouvert, loyal et respectueux de vos droits. Place maintenant au quiz de validation !"
+    }
+  ];
+
+  // === 2. BANQUE DE 3 QUIZ (5 QUESTIONS CHACUN) ===
+  const QUIZ_SETS = [
+    [
+      {
+        q: "Quel est l’objectif principal du Digital Markets Act (Règlement UE 2022/1925) ?",
+        options: [
+          "Encadrer uniquement la modération des discours haineux sur les petits blogs",
+          "Garantir des marchés numériques contestables et équitables en encadrant les contrôleurs d’accès",
+          "Supprimer le RGPD pour les entreprises de plus de 45 millions d’utilisateurs",
+          "Interdire tous les moteurs de recherche hors de France"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quels seuils d’utilisateurs dans l’UE présument le statut de contrôleur d’accès (article 3) ?",
+        options: [
+          "5 millions d’utilisateurs finaux et 500 entreprises utilisatrices",
+          "10 millions d’utilisateurs finaux et 1 000 entreprises utilisatrices",
+          "45 millions d’utilisateurs finaux mensuels et 10 000 entreprises utilisatrices annuelles sur 3 exercices",
+          "100 millions d’utilisateurs finaux sur 1 seul mois"
+        ],
+        answer: 2
+      },
+      {
+        q: "Que prévoit l’article 5 §2 concernant le croisement des données personnelles d’un utilisateur entre plusieurs services d’un contrôleur d’accès ?",
+        options: [
+          "Il est toujours autorisé sans information préalable",
+          "Il est interdit sans un consentement libre, spécifique, éclairé et univoque (au sens du RGPD)",
+          "Il est autorisé uniquement pour la publicité politique",
+          "Il dépend uniquement du choix du navigateur"
+        ],
+        answer: 1
+      },
+      {
+        q: "Qu’interdit l’article 6 §5 du DMA dans les classements d’un moteur de recherche ou d’une plateforme d’un contrôleur d’accès ?",
+        options: [
+          "L’affichage de résultats gratuits",
+          "L’autofavoritisme (traiter ses propres produits ou services plus favorablement que ceux de tiers)",
+          "La présence de PME européennes",
+          "L’utilisation de la langue française"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le plafond maximal d’amende prévu pour une première infraction aux obligations d’un contrôleur d’accès (article 30) ?",
+        options: [
+          "1 % du chiffre d’affaires annuel mondial",
+          "6 % du chiffre d’affaires annuel mondial",
+          "10 % du chiffre d’affaires annuel mondial total",
+          "35 millions d’euros maximum"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "Quels sont les seuils financiers alternatifs présumant la taille d’un contrôleur d’accès sur le marché intérieur (article 3 §2) ?",
+        options: [
+          "50 millions € de CA ou 500 millions € de capitalisation",
+          "7,5 milliards € de CA dans l’Union ou 75 milliards € de capitalisation (dans au moins 3 États membres)",
+          "100 milliards € de CA en France uniquement",
+          "1 milliard € de bénéfice net"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que permet l’interdiction des clauses « anti-steering » (article 5 §4) aux entreprises utilisatrices (ex. éditeurs d’applis) ?",
+        options: [
+          "Promouvoir librement leurs offres et conclure des contrats avec leurs clients hors plateforme, gratuitement",
+          "Ne jamais payer d’impôts en Europe",
+          "Accéder aux données privées de tous les concurrents",
+          "Modifier le code du système d’exploitation"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quel droit le DMA confère-t-il à l’utilisateur final sur les applications préinstallées de son téléphone ou ordinateur (article 6 §3) ?",
+        options: [
+          "Aucun, elles doivent rester verrouillées",
+          "La possibilité de les désinstaller facilement et de modifier les réglages par défaut (navigateur, moteur, assistant)",
+          "Uniquement le droit de masquer leur icône",
+          "L’obligation d’utiliser uniquement la boutique officielle"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle obligation pèse sur les services de messagerie d’un contrôleur d’accès (article 7) ?",
+        options: [
+          "Facturer chaque message envoyé vers un autre opérateur",
+          "Assurer gratuitement et progressivement l’interopérabilité des fonctionnalités de base avec les fournisseurs concurrents",
+          "Supprimer tous les messages après 1 heure",
+          "Bloquer les conversations de groupe"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quel est le plafond maximal d’amende en cas de récidive d’un contrôleur d’accès (infraction identique ou similaire dans les 8 ans) ?",
+        options: [
+          "10 % du chiffre d’affaires annuel mondial",
+          "15 % du chiffre d’affaires annuel mondial",
+          "20 % du chiffre d’affaires annuel mondial total",
+          "50 % du chiffre d’affaires annuel mondial"
+        ],
+        answer: 2
+      }
+    ],
+    [
+      {
+        q: "De quel délai dispose un contrôleur d’accès désigné pour se mettre en conformité pour ses services essentiels ?",
+        options: [
+          "1 mois après la désignation",
+          "6 mois après la décision de désignation",
+          "2 ans après la désignation",
+          "5 ans après la désignation"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que prévoit l’article 6 §2 concernant les données non publiques générées par les entreprises utilisatrices sur la plateforme ?",
+        options: [
+          "Le contrôleur d’accès peut les exploiter librement pour lancer des produits concurrents",
+          "Le contrôleur d’accès a l’interdiction d’utiliser ces données non publiques pour concurrencer ces entreprises",
+          "Elles doivent être vendues aux enchères",
+          "Elles sont publiques par défaut"
+        ],
+        answer: 1
+      },
+      {
+        q: "Quelle obligation pèse sur un contrôleur d’accès pour tout projet de rachat/concentration dans le secteur numérique (article 14) ?",
+        options: [
+          "Informer préalablement la Commission européenne, même si l’opération est sous les seuils du contrôle des concentrations",
+          "Demander uniquement l’autorisation du tribunal de commerce local",
+          "Aucune information n’est requise sous 10 milliards d’euros",
+          "Attendre 3 ans après la fusion pour prévenir la Commission"
+        ],
+        answer: 0
+      },
+      {
+        q: "Quelle institution est l’autorité unique d’exécution chargée de faire appliquer le DMA ?",
+        options: [
+          "Chaque mairie indépendamment",
+          "La Commission européenne (avec l’appui des autorités nationales)",
+          "Uniquement le Conseil de l’Europe",
+          "Un comité privé composé des contrôleurs d’accès"
+        ],
+        answer: 1
+      },
+      {
+        q: "Que peut imposer la Commission européenne en cas de non-respect systématique du DMA (au moins 3 infractions en 8 ans — article 18) ?",
+        options: [
+          "Un simple avertissement moral sans effet",
+          "Des mesures correctives comportementales ou structurelles proportionnées (pouvant inclure une cession d’activités)",
+          "Une amende plafonnée à 10 000 €",
+          "L’exonération des obligations de l’article 6"
+        ],
+        answer: 1
+      }
+    ]
+  ];
+
+  // === 3. MOTEUR VOCAL SÉQUENTIEL ===
+  const SLIDE_SENTENCES = SLIDES.map(s =>
+    (s.narration.match(/[^.!?]+[.!?]+/g) || [s.narration]).map(t => t.trim()).filter(Boolean)
+  );
+
+  let currentSlideIndex = 0;
+  let currentSentenceIndex = 0;
+  let elapsedSeconds = 0;
+  let playing = false;
+  let completed = false;
+  let voiceEnabled = true;
+  let playbackSessionId = 0;
+  let activeUtterance = null;
+  let elapsedTimerId = null;
+  let stepTimeoutId = null;
+  let attemptCount = 1;
+  let currentQuizIndex = 0;
+
+  const playPauseBtn = document.getElementById("playPauseBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const goQuizBtn = document.getElementById("goQuizBtn");
+  const progressBar = document.getElementById("progressBar");
+  const statusDisplay = document.getElementById("statusDisplay");
+  const slideTag = document.getElementById("slideTag");
+  const slideTitle = document.getElementById("slideTitle");
+  const slidePoints = document.getElementById("slidePoints");
+  const subtitleBox = document.getElementById("subtitleBox");
+  const videoSection = document.getElementById("videoSection");
+  const quizSection = document.getElementById("quizSection");
+  const quizForm = document.getElementById("quizForm");
+  const quizHeading = document.getElementById("quizHeading");
+  const submitQuizBtn = document.getElementById("submitQuizBtn");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const attemptBadge = document.getElementById("attemptBadge");
+  const videoNotice = document.getElementById("videoNotice");
+
+  function fmt(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+
+  function getFrenchVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+  }
+
+  function updateUI() {
+    const slide = SLIDES[currentSlideIndex];
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+
+    slideTag.textContent = slide.tag;
+    slideTitle.textContent = slide.title;
+    slidePoints.innerHTML = slide.points.map(p => `<li>${p}</li>`).join("");
+
+    subtitleBox.innerHTML = sentences.map((sentence, idx) => {
+      if (completed || idx < currentSentenceIndex) {
+        return `<span class="sentence-done">${sentence}</span>`;
+      }
+      if (playing && idx === currentSentenceIndex) {
+        return `<span class="sentence-active">${sentence}</span>`;
+      }
+      return `<span>${sentence}</span>`;
+    }).join(" ");
+
+    const pct = completed
+      ? 100
+      : ((currentSlideIndex + (currentSentenceIndex / sentences.length)) / SLIDES.length) * 100;
+    progressBar.style.width = `${pct}%`;
+    statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+  }
+
+  function stopTimersAndSpeech() {
+    playbackSessionId++;
+    clearInterval(elapsedTimerId);
+    clearTimeout(stepTimeoutId);
+    activeUtterance = null;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function finishFormation() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = true;
+    currentSlideIndex = SLIDES.length - 1;
+    currentSentenceIndex = SLIDE_SENTENCES[currentSlideIndex].length;
+    updateUI();
+    playPauseBtn.disabled = true;
+    playPauseBtn.textContent = "✔ Formation terminée";
+    goQuizBtn.disabled = false;
+    videoNotice.textContent = `Les 8 séquences DMA ont été lues intégralement en ${fmt(elapsedSeconds)}. Vous pouvez passer au quiz.`;
+  }
+
+  function advanceAfterSentence(mySession) {
+    if (mySession !== playbackSessionId || !playing) return;
+
+    const sentences = SLIDE_SENTENCES[currentSlideIndex];
+    if (currentSentenceIndex + 1 < sentences.length) {
+      currentSentenceIndex++;
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 200);
+    } else if (currentSlideIndex + 1 < SLIDES.length) {
+      currentSlideIndex++;
+      currentSentenceIndex = 0;
+      updateUI();
+      stepTimeoutId = setTimeout(() => playCurrentSentence(mySession), 650);
+    } else {
+      finishFormation();
+    }
+  }
+
+  function playCurrentSentence(expectedSession) {
+    if (expectedSession !== playbackSessionId || !playing) return;
+
+    updateUI();
+    const sentence = SLIDE_SENTENCES[currentSlideIndex][currentSentenceIndex];
+
+    if (voiceEnabled && "speechSynthesis" in window) {
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      const frVoice = getFrenchVoice();
+      if (frVoice) utterance.voice = frVoice;
+      utterance.lang = "fr-FR";
+      utterance.rate = 1.0;
+
+      activeUtterance = utterance;
+
+      utterance.onend = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        advanceAfterSentence(expectedSession);
+      };
+
+      utterance.onerror = () => {
+        if (expectedSession !== playbackSessionId || !playing) return;
+        const words = sentence.split(/\s+/).length;
+        const fallbackMs = Math.max(2000, words * 450);
+        stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), fallbackMs);
+      };
+
+      window.speechSynthesis.speak(utterance);
+    } else {
+      const words = sentence.split(/\s+/).length;
+      const ms = Math.max(2500, words * 450);
+      stepTimeoutId = setTimeout(() => advanceAfterSentence(expectedSession), ms);
+    }
+  }
+
+  function startElapsedCounter() {
+    clearInterval(elapsedTimerId);
+    elapsedTimerId = setInterval(() => {
+      if (!playing) return;
+      elapsedSeconds++;
+      statusDisplay.textContent = `Séq. ${currentSlideIndex + 1}/${SLIDES.length} • ${fmt(elapsedSeconds)}`;
+    }, 1000);
+  }
+
+  function togglePlayPause() {
+    if (completed) return;
+
+    if (playing) {
+      playing = false;
+      stopTimersAndSpeech();
+      playPauseBtn.textContent = "▶ Reprendre la formation";
+      updateUI();
+    } else {
+      playing = true;
+      playPauseBtn.textContent = "⏸ Pause";
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  }
+
+  function resetVideoForRewatch() {
+    stopTimersAndSpeech();
+    playing = false;
+    completed = false;
+    currentSlideIndex = 0;
+    currentSentenceIndex = 0;
+    elapsedSeconds = 0;
+    updateUI();
+    subtitleBox.textContent = "Score < 4/5 : vous devez réécouter l’intégralité des 8 séquences avant de débloquer le nouveau quiz.";
+    playPauseBtn.disabled = false;
+    playPauseBtn.textContent = "▶ Relancer la formation (8 séquences)";
+    goQuizBtn.disabled = true;
+    videoNotice.textContent = "Revisionnage obligatoire en cours : le nouveau quiz se débloquera après la séquence 8/8.";
+    quizSection.classList.add("hidden");
+    videoSection.classList.remove("hidden");
+  }
+
+  function loadQuiz() {
+    const questions = QUIZ_SETS[currentQuizIndex];
+    quizHeading.textContent = `Quiz DMA — Série ${currentQuizIndex + 1}`;
+    attemptBadge.textContent = `Quiz n°${currentQuizIndex + 1} • Tentative ${attemptCount}`;
+    quizFeedback.innerHTML = "";
+    submitQuizBtn.disabled = false;
+
+    quizForm.innerHTML = questions.map((item, qi) => `
+      <div class="question">
+        <div><strong>${qi + 1}. ${item.q}</strong></div>
+        ${item.options.map((opt, oi) => `
+          <label class="option">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            ${opt}
+          </label>
+        `).join("")}
+      </div>
+    `).join("");
+
+    videoSection.classList.add("hidden");
+    quizSection.classList.remove("hidden");
+  }
+
+  playPauseBtn.addEventListener("click", togglePlayPause);
+
+  voiceToggleBtn.addEventListener("click", () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggleBtn.textContent = voiceEnabled ? "🔊 Voix : Activée" : "🔇 Voix : Coupée";
+    videoNotice.textContent = voiceEnabled
+      ? "Chaque séquence attend la fin complète de la voix avant de passer à la suivante."
+      : "Voix coupée : passage automatique selon le temps de lecture estimé de chaque phrase.";
+
+    if (playing) {
+      stopTimersAndSpeech();
+      playbackSessionId++;
+      const mySession = playbackSessionId;
+      startElapsedCounter();
+      playCurrentSentence(mySession);
+    }
+  });
+
+  goQuizBtn.addEventListener("click", loadQuiz);
+
+  submitQuizBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const questions = QUIZ_SETS[currentQuizIndex];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const checked = quizForm.querySelector(`input[name="q${i}"]:checked`);
+      if (!checked) {
+        quizFeedback.innerHTML = `<div class="alert alert-bad">Veuillez répondre aux 5 questions avant de valider.</div>`;
+        return;
+      }
+      if (Number(checked.value) === questions[i].answer) score++;
+    }
+
+    submitQuizBtn.disabled = true;
+
+    if (score >= 4) {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-ok">
+          🎉 Bravo ! Score obtenu : <strong>${score}/5</strong>.<br>
+          Vous avez validé la formation sur le Digital Markets Act (Règlement UE 2022/1925) et savez comment défendre vos droits.
+        </div>`;
+    } else {
+      quizFeedback.innerHTML = `
+        <div class="alert alert-bad">
+          Score obtenu : <strong>${score}/5</strong> (minimum requis : 4/5).<br>
+          Vous devez réécouter les 8 séquences de formation avant de passer un <strong>nouveau quiz</strong>.
+          <div style="margin-top:12px;">
+            <button type="button" id="rewatchBtn">↺ Repasser la formation et débloquer un nouveau quiz</button>
+          </div>
+        </div>`;
+      document.getElementById("rewatchBtn").addEventListener("click", () => {
+        attemptCount++;
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_SETS.length;
+        resetVideoForRewatch();
+      });
+    }
+  });
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  updateUI();
+</script>
+</body>
+</html>
